@@ -123,6 +123,7 @@
             <div>
               <h4 data-ar="المنصة">Platform</h4>
               <ul>
+                <li><a href="dashboard.html" data-ar="لوحة العرض">Dashboard</a></li>
                 <li><a href="services.html" data-ar="خدماتنا">Services</a></li>
                 <li><a href="projects.html" data-ar="مشاريعنا">Projects</a></li>
                 <li><a href="academy.html" data-ar="أكاديمية TechNova">TechNova Academy</a></li>
@@ -621,6 +622,70 @@
     el.addEventListener("keydown", open);
   }
 
+  /* ---- Public dashboard (dashboard.html) ---- */
+  function setHubStats() {
+    const values = {
+      projects: PROJECTS.length,
+      services: SERVICES.length,
+      programs: COURSES.length,
+      hours: CERTIFICATES.reduce((s, c) => s + (c.hours || 0), 0)
+    };
+    $$("[data-hub]").forEach((el) => { el.dataset.count = values[el.dataset.hub] || 0; });
+  }
+  function renderHub() {
+    const donut = $("#hubDonut");
+    if (!donut) return;
+
+    // Projects by field (donut)
+    const colors = { security: "#07090A", osint: "#16803F", ai: "#7CF29C", software: "#C9D2CF" };
+    const counts = {};
+    PROJECTS.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
+    const cats = Object.keys(colors).filter((k) => counts[k]);
+    let acc = 0;
+    const stops = cats.map((k) => {
+      const from = (acc / PROJECTS.length) * 360; acc += counts[k];
+      return `${colors[k]} ${from}deg ${(acc / PROJECTS.length) * 360}deg`;
+    }).join(", ");
+    donut.innerHTML = `
+      <div class="hub-donut" style="background:conic-gradient(${stops})"><div><strong>${PROJECTS.length}</strong><small>${T("projects", "مشاريع")}</small></div></div>
+      <ul class="hub-legend">${cats.map((k) => `<li><i style="background:${colors[k]}"></i>${esc(L(PROJECT_CATS[k]))}<b>${counts[k]}</b></li>`).join("")}</ul>`;
+
+    // Most used technologies (horizontal bars)
+    const tech = {};
+    PROJECTS.forEach((p) => p.tech.forEach((t) => { tech[t] = (tech[t] || 0) + 1; }));
+    const top = Object.entries(tech).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 6);
+    const max = top.length ? top[0][1] : 1;
+    $("#hubTech").innerHTML = top.map(([t, n]) => `
+      <li><span class="hb-label">${esc(t)}</span><span class="hb-track"><span class="hb-fill" style="width:${(n / max) * 100}%"></span></span><b>${n}</b></li>`).join("");
+
+    // Service areas
+    $("#hubServices").innerHTML = SERVICES.map((s) => `
+      <li><a href="services.html#${s.id}"><span class="hs-ico">${ICONS[s.icon]}</span>${esc(L(s.title))}${ICONS.arrow}</a></li>`).join("");
+
+    // Upcoming academy programs (timeline)
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const upcoming = COURSES.map((c) => ({ c, d: new Date(c.date + "T00:00:00") }))
+      .filter((x) => x.d >= today).sort((a, b) => a.d - b.d).slice(0, 5);
+    const loc = lang === "ar" ? "ar-EG" : "en-GB";
+    $("#hubTimeline").innerHTML = upcoming.length ? upcoming.map(({ c, d }, i) => {
+      const days = Math.round((d - today) / 864e5);
+      const left = days === 0 ? T("Starts today", "يبدأ اليوم") : days === 1 ? T("Starts tomorrow", "يبدأ غداً") : T(`In ${days} days`, `بعد ${days} يوماً`);
+      return `
+      <li class="reveal" data-delay="${(i % 3) + 1}">
+        <div class="tl-date"><b>${d.getDate()}</b><small>${d.toLocaleDateString(loc, { month: "short", year: "numeric" })}</small></div>
+        <div class="tl-card">
+          <div class="tl-main">
+            <span class="cat-pill">${c.type === "workshop" ? T("Workshop", "ورشة") : `${T("Course", "دورة")} · ${esc(L(c.level))}`}</span>
+            <h3>${esc(L(c.title))}</h3>
+            <p>${esc(L(c.desc))}</p>
+            <div class="tl-meta"><span>${ICONS.clock}${esc(L(c.duration))}</span><span>${ICONS.calendar}${left}</span></div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" data-register="${c.id}" data-ar="سجّل الآن">Register</button>
+        </div>
+      </li>`;
+    }).join("") : `<li class="tl-empty">${T("New programs will be announced soon.", "سيتم الإعلان عن برامج جديدة قريباً.")}</li>`;
+  }
+
   /* ---- Leadership ---- */
   function renderLeadership() {
     const f = $("#founderPhoto");
@@ -752,6 +817,8 @@
     });
     onRender(renderLeadership);
     onRender(renderPartners);
+    onRender(renderHub);
+    setHubStats();
     onRender(fillServiceSelect);
     onRender(fillContactInfo);
 

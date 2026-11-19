@@ -22,7 +22,11 @@ TECHNOVA/
 ├── careers.html      Job application form (CV upload, department selection)
 ├── blog.html         Blog & news (categories, search, article popup)
 ├── contact.html      Contact form + official contact info + social links
-├── css/style.css     All styles
+├── dashboard.html    Public dashboard for visitors (key numbers, projects + charts, upcoming programs, news, quick verify)
+├── admin.html        Admin panel (overview, certificates, academy, projects, blog, team, messages) — not linked publicly
+├── css/style.css     All site styles (including the public dashboard)
+├── css/admin.css     Admin-panel-only styles
+├── js/admin.js       Admin panel logic (reads js/data.js; messages & registration chart are demo data)
 ├── js/data.js        All content (services, projects, courses, certificates, posts, team)
 ├── js/main.js        Header/footer, language switch, animations, forms, verification
 └── image/            logo.jpeg (source), logo-transparent.png, logo-mark.png (favicon)
@@ -39,4 +43,6 @@ TECHNOVA/
 ## Notes
 - Forms (contact, careers, registration) validate input and include basic spam protection (honeypot + time check), but only show a success message. They need a backend to actually send/store data.
 - Certificate verification searches the demo list in `data.js`. In production it should query a database through an API.
-- The admin dashboard, user roles and database are back-end features and are not part of this front-end.
+- `dashboard.html` (public) builds all its numbers and charts from `js/data.js`, so it updates automatically when content changes. It shows no personal data (no trainee names, no messages).
+- `admin.html` is a front-end-only admin panel: it is not linked from the public site and has no login. Before going live it needs a backend for authentication, real messages/registrations, and editing content. Until then, `MESSAGES` and `REG_DEMO` in `js/admin.js` are sample data.
+- User roles and the database are back-end features and are not part of this front-end.

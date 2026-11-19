@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — TechNova</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#07090A">
+  <link rel="icon" href="image/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="dash" data-title-ar="لوحة التحكم — TechNova">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="dash-side" id="dashSide">
+    <a href="index.html" class="logo dash-logo">
+      <img src="image/logo-transparent.png" alt="">
+      <span class="logo-copy"><strong>TECHNOVA</strong><span data-ar="لوحة التحكم">ADMIN PANEL</span></span>
+    </a>
+    <nav class="dash-nav" id="dashNav" aria-label="Dashboard">
+      <button type="button" data-view="overview" class="active"><span class="ico" data-icon="target"></span><span data-ar="نظرة عامة">Overview</span></button>
+      <button type="button" data-view="certificates"><span class="ico" data-icon="award"></span><span data-ar="الشهادات">Certificates</span></button>
+      <button type="button" data-view="academy"><span class="ico" data-icon="book"></span><span data-ar="الأكاديمية">Academy</span></button>
+      <button type="button" data-view="projects"><span class="ico" data-icon="code"></span><span data-ar="المشاريع">Projects</span></button>
+      <button type="button" data-view="blog"><span class="ico" data-icon="news"></span><span data-ar="المدونة">Blog</span></button>
+      <button type="button" data-view="team"><span class="ico" data-icon="users"></span><span data-ar="الفريق">Team</span></button>
+      <button type="button" data-view="messages"><span class="ico" data-icon="mail"></span><span data-ar="الرسائل">Messages</span><b class="nav-badge" id="msgBadge"></b></button>
+    </nav>
+    <div class="dash-side-foot">
+      <a href="index.html" class="side-link"><span class="ico" data-icon="globe"></span><span data-ar="عرض الموقع">View website</span></a>
+    </div>
+  </aside>
+  <div class="dash-scrim" id="dashScrim"></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="dash-main">
+    <header class="dash-top">
+      <button class="dash-menu" id="dashMenu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="dash-title">
+        <h1 id="viewTitle">Overview</h1>
+        <p id="viewSub"></p>
+      </div>
+      <div class="dash-actions">
+        <button class="lang-btn" id="langBtn" type="button">عربي</button>
+        <div class="dash-user"><span class="avatar">AD</span><div><strong data-ar="المسؤول">Admin</strong><small data-ar="مدير النظام">Administrator</small></div></div>
+      </div>
+    </header>
+
+    <div class="demo-note">
+      <span class="ico" data-icon="eye"></span>
+      <span data-ar="نسخة واجهة فقط: الأرقام مأخوذة من <code>js/data.js</code>، والرسائل والتسجيلات بيانات تجريبية لحين ربط الصفحة بخادم (Backend).">Front-end preview: counts come from <code>js/data.js</code>; messages and registrations are demo data until a backend is connected.</span>
+    </div>
+
+    <main class="dash-body">
+
+      <!-- OVERVIEW -->
+      <section class="view active" data-view="overview">
+        <div class="kpis" id="kpis"></div>
+        <div class="dash-grid g-2-1">
+          <div class="panel">
+            <div class="panel-head"><h3 data-ar="التسجيلات في الأكاديمية">Academy registrations</h3><span class="chip" data-ar="آخر 6 أشهر">Last 6 months</span></div>
+            <div class="bars" id="regChart"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-ar="المشاريع حسب المجال">Projects by field</h3></div>
+            <div class="donut-wrap" id="projChart"></div>
+          </div>
+        </div>
+        <div class="dash-grid g-1-1">
+          <div class="panel">
+            <div class="panel-head"><h3 data-ar="أحدث الرسائل">Latest messages</h3><button class="link-btn" type="button" data-goto="messages" data-ar="عرض الكل">View all</button></div>
+            <ul class="feed" id="latestMsgs"></ul>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3 data-ar="البرامج القادمة">Upcoming programs</h3><button class="link-btn" type="button" data-goto="academy" data-ar="عرض الكل">View all</button></div>
+            <ul class="feed" id="upcoming"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CERTIFICATES -->
+      <section class="view" data-view="certificates">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-ar="سجل الشهادات">Certificate registry</h3>
+            <input class="dash-search" type="search" id="certSearch" data-ar-ph="ابحث بالرقم أو الاسم أو الدورة…" placeholder="Search by ID, name or course…">
+          </div>
+          <div class="table-wrap"><table class="dtable" id="certTable"></table></div>
+        </div>
+      </section>
+
+      <!-- ACADEMY -->
+      <section class="view" data-view="academy">
+        <div class="panel">
+          <div class="panel-head">
+            <h3 data-ar="الدورات والورشات">Courses & workshops</h3>
+            <div class="seg" id="academySeg"></div>
+          </div>
+          <div class="table-wrap"><table class="dtable" id="courseTable"></table></div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="view" data-view="projects">
+        <div class="panel">
+          <div class="panel-head"><h3 data-ar="المشاريع المنشورة">Published projects</h3><div class="seg" id="projSeg"></div></div>
+          <div class="table-wrap"><table class="dtable" id="projTable"></table></div>
+        </div>
+      </section>
+
+      <!-- BLOG -->
+      <section class="view" data-view="blog">
+        <div class="panel">
+          <div class="panel-head"><h3 data-ar="المقالات والأخبار">Articles & news</h3><div class="seg" id="blogSeg"></div></div>
+          <div class="table-wrap"><table class="dtable" id="postTable"></table></div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section class="view" data-view="team">
+        <div class="team-cards" id="teamCards"></div>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="view" data-view="messages">
+        <div class="panel">
+          <div class="panel-head"><h3 data-ar="صندوق الوارد">Inbox</h3><div class="seg" id="msgSeg"></div></div>
+          <ul class="inbox" id="inbox"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

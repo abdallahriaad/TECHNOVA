@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova at a Glance — Dashboard</title>
+  <meta name="description" content="TechNova in numbers: projects, services, upcoming academy programs and certificate verification in one place.">
+  <meta name="theme-color" content="#07090A">
+  <link rel="icon" href="image/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard" data-title-ar="TechNova بالأرقام — لوحة العرض">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow g1"></div>
+      <div class="container">
+        <div class="breadcrumb reveal"><a href="index.html" data-ar="الرئيسية">Home</a><span class="sep">/</span><span data-ar="لوحة العرض">Dashboard</span></div>
+        <h1 class="reveal" data-delay="1" data-ar="TechNova <span class='accent'>بالأرقام</span>">TechNova <span class="accent">at a glance</span></h1>
+        <p class="lead reveal" data-delay="2" data-ar="كل ما نقوم به في مكان واحد: المشاريع، والخدمات، وبرامج الأكاديمية القادمة، والتحقق السريع من الشهادات.">Everything we do in one place: our projects, services, upcoming academy programs and a quick certificate check.</p>
+      </div>
+    </section>
+
+    <!-- ============ KEY NUMBERS ============ -->
+    <section class="section-sm dark" style="padding-top:0">
+      <div class="container">
+        <div class="stats hub-stats reveal">
+          <div class="stat"><div class="val" data-hub="projects">0</div><p data-ar="مشروع منشور">Published projects</p></div>
+          <div class="stat"><div class="val" data-hub="services">0</div><p data-ar="خدمة تقنية">Tech services</p></div>
+          <div class="stat"><div class="val" data-hub="programs">0</div><p data-ar="برنامج تدريبي">Training programs</p></div>
+          <div class="stat"><div class="val" data-hub="hours" data-suffix="+">0</div><p data-ar="ساعة تدريب معتمدة">Certified training hours</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head split">
+          <div class="reveal">
+            <span class="eyebrow" data-ar="المشاريع">Projects</span>
+            <h2 data-ar="ماذا <span class='accent'>بنينا</span>">What we've <span class="accent">built</span></h2>
+          </div>
+          <a href="projects.html" class="link-arrow reveal"><span data-ar="معرض المشاريع">Project gallery</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="hub-panels">
+          <div class="hub-panel reveal">
+            <h3 data-ar="المشاريع حسب المجال">Projects by field</h3>
+            <div class="hub-donut-wrap" id="hubDonut"></div>
+          </div>
+          <div class="hub-panel reveal" data-delay="1">
+            <h3 data-ar="التقنيات الأكثر استخداماً">Most used technologies</h3>
+            <ul class="hub-hbars" id="hubTech"></ul>
+          </div>
+          <div class="hub-panel reveal" data-delay="2">
+            <h3 data-ar="مجالات خدماتنا">Our service areas</h3>
+            <ul class="hub-services" id="hubServices"></ul>
+          </div>
+        </div>
+
+        <div class="filters reveal" id="projectFilters"></div>
+        <div class="grid grid-3" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ACADEMY TIMELINE ============ -->
+    <section class="section off">
+      <div class="container">
+        <div class="section-head split">
+          <div class="reveal">
+            <span class="eyebrow" data-ar="الأكاديمية">Academy</span>
+            <h2 data-ar="البرامج <span class='accent'>القادمة</span>">Upcoming <span class="accent">programs</span></h2>
+          </div>
+          <a href="academy.html" class="link-arrow reveal"><span data-ar="كل البرامج">All programs</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <ol class="hub-timeline" id="hubTimeline"></ol>
+      </div>
+    </section>
+
+    <!-- ============ QUICK VERIFY ============ -->
+    <section class="section-sm" style="padding-bottom:0">
+      <div class="container">
+        <div class="hub-verify reveal">
+          <div>
+            <span class="eyebrow" data-ar="التحقق السريع">Quick check</span>
+            <h3 data-ar="لديك شهادة من TechNova؟">Have a TechNova certificate?</h3>
+            <p data-ar="أدخل رقمها للتأكد من صحتها خلال ثوانٍ.">Enter its number to confirm it is authentic in seconds.</p>
+          </div>
+          <form class="verify-form" id="hubVerify" action="verify.html" method="get" autocomplete="off">
+            <input type="text" name="id" placeholder="TN-2026-0000" aria-label="Certificate number" maxlength="30" spellcheck="false" required>
+            <button class="btn btn-primary" type="submit"><span data-ar="تحقق">Verify</span></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="glow"></div>
+          <div>
+            <h2 data-ar="لنبنِ مشروعك <span class='accent'>القادم</span>">Let's build your <span class="accent">next project</span></h2>
+            <p data-ar="من الفكرة إلى الإطلاق، بأمان مدمج في كل خطوة.">From idea to launch, with security built into every step.</p>
+          </div>
+          <div class="btns"><a href="contact.html" class="btn btn-primary" data-ar="ابدأ الآن">Get started</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
