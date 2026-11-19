@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate Verification — TechNova</title>
+  <meta name="description" content="Verify a TechNova certificate by its unique verification number. Public page, no login required.">
+  <meta name="theme-color" content="#07090A">
+  <link rel="icon" href="image/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="verify" data-title-ar="التحقق من الشهادات — TechNova">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero" style="padding-bottom:150px">
+      <div class="grid-bg"></div><div class="glow g1"></div>
+      <div class="container center">
+        <div class="breadcrumb reveal" style="justify-content:center"><a href="index.html" data-ar="الرئيسية">Home</a><span class="sep">/</span><span data-ar="التحقق من الشهادات">Certificate verification</span></div>
+        <h1 class="reveal" data-delay="1" style="margin-inline:auto" data-ar="التحقق من <span class='accent'>شهادات TechNova</span>">Verify a <span class="accent">TechNova certificate</span></h1>
+        <p class="lead reveal" data-delay="2" data-ar="أدخل رقم الشهادة المطبوع عليها، أو امسح رمز QR، للتأكد من صحتها. لا حاجة لتسجيل الدخول.">Enter the number printed on the certificate, or scan its QR code, to confirm it is authentic. No login required.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="verify-box">
+          <div class="form-card reveal">
+            <form class="verify-form" id="verifyForm" autocomplete="off">
+              <input type="text" id="certId" placeholder="TN-2026-0000" aria-label="Certificate number" maxlength="30" spellcheck="false">
+              <button class="btn btn-primary" type="submit"><span data-ar="تحقق">Verify</span></button>
+            </form>
+            <p class="verify-hint"><span data-ar="جرّب رقماً تجريبياً:">Try a demo number:</span> <code data-sample="TN-2026-0001">TN-2026-0001</code> <code data-sample="TN-2026-0003">TN-2026-0003</code> <code data-sample="TN-2025-9999">TN-2025-9999</code></p>
+          </div>
+          <div class="result" id="result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section off">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow" data-ar="كيف يعمل">How it works</span>
+          <h2 data-ar="ثلاث خطوات <span class='accent'>بسيطة</span>">Three <span class="accent">simple steps</span></h2>
+        </div>
+        <div class="grid grid-3 steps">
+          <div class="card step-card reveal" data-delay="1"><h3 data-ar="أدخل الرقم">Enter the number</h3><p data-ar="اكتب رقم التحقق الفريد الموجود على الشهادة.">Type the unique verification number found on the certificate.</p></div>
+          <div class="card step-card reveal" data-delay="2"><h3 data-ar="نبحث في قاعدة البيانات">We search our records</h3><p data-ar="يتم البحث في قاعدة بيانات شهادات TechNova الرسمية.">The number is checked against the official TechNova certificate database.</p></div>
+          <div class="card step-card reveal" data-delay="3"><h3 data-ar="اطّلع على النتيجة">See the result</h3><p data-ar="تظهر حالة الشهادة (صالحة / غير صالحة) مع اسم المتدرب والدورة وتاريخ الإصدار.">See the status (Valid / Invalid) with the trainee name, course and issue date.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog & News — TechNova</title>
+  <meta name="description" content="Technical articles, company news, announcements and events from TechNova.">
+  <meta name="theme-color" content="#07090A">
+  <link rel="icon" href="image/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="blog" data-title-ar="الأخبار والمقالات — TechNova">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow g1"></div>
+      <div class="container">
+        <div class="breadcrumb reveal"><a href="index.html" data-ar="الرئيسية">Home</a><span class="sep">/</span><span data-ar="المدونة">Blog</span></div>
+        <h1 class="reveal" data-delay="1" data-ar="الأخبار <span class='accent'>والمقالات</span>">Blog <span class="accent">&amp; news</span></h1>
+        <p class="lead reveal" data-delay="2" data-ar="مقالات تقنية وأخبار الشركة والإعلانات والفعاليات.">Technical articles, company news, announcements and events.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head split" style="margin-bottom:30px">
+          <div class="filters reveal" id="blogFilters" style="margin:0"></div>
+          <input type="search" class="search-input reveal" id="blogSearch" placeholder="Search articles..." data-ar-ph="ابحث في المقالات..." aria-label="Search">
+        </div>
+        <article class="card featured-post reveal" id="featuredPost" tabindex="0"></article>
+        <div class="grid grid-3" id="blogGrid"></div>
+        <p class="empty" id="blogEmpty" data-ar="لا توجد مقالات مطابقة.">No matching articles found.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

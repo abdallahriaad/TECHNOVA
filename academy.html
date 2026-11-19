@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova Academy — Courses & Workshops</title>
+  <meta name="description" content="TechNova Academy: professional courses and workshops in cybersecurity, OSINT, AI and programming with verifiable certificates.">
+  <meta name="theme-color" content="#07090A">
+  <link rel="icon" href="image/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="academy" data-title-ar="أكاديمية TechNova — الدورات والورش">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow g1"></div>
+      <div class="container">
+        <div class="breadcrumb reveal"><a href="index.html" data-ar="الرئيسية">Home</a><span class="sep">/</span><span data-ar="الأكاديمية">Academy</span></div>
+        <h1 class="reveal" data-delay="1" data-ar="أكاديمية <span class='accent'>TechNova</span>">TechNova <span class="accent">Academy</span></h1>
+        <p class="lead reveal" data-delay="2" data-ar="دورات وورش عملية يقدمها مختصون، مع تسجيل إلكتروني وشهادات معتمدة يمكن التحقق منها في أي وقت.">Practical courses and workshops taught by specialists — with online registration and certificates anyone can verify.</p>
+        <div class="hero-cta reveal" data-delay="3" style="margin-top:30px">
+          <a href="#programs" class="btn btn-primary" data-ar="تصفح البرامج">Browse programs</a>
+          <a href="verify.html" class="btn btn-outline" data-ar="تحقق من شهادة">Verify a certificate</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why academy -->
+    <section class="section-sm">
+      <div class="container grid grid-4">
+        <div class="perk reveal" data-delay="1"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div><div><h3 style="font-size:1.05rem" data-ar="تطبيق عملي">Hands-on labs</h3><p style="color:var(--muted);font-size:.9rem" data-ar="تعلم بالممارسة في بيئات حقيقية.">Learn by doing in real environments.</p></div></div>
+        <div class="perk reveal" data-delay="2"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><h3 style="font-size:1.05rem" data-ar="مدربون خبراء">Expert trainers</h3><p style="color:var(--muted);font-size:.9rem" data-ar="مختصون يعملون في الميدان.">Specialists who work in the field.</p></div></div>
+        <div class="perk reveal" data-delay="3"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></div><div><h3 style="font-size:1.05rem" data-ar="شهادات موثقة">Verified certificates</h3><p style="color:var(--muted);font-size:.9rem" data-ar="رقم تحقق فريد ورمز QR.">Unique ID and QR code.</p></div></div>
+        <div class="perk reveal" data-delay="4"><div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><h3 style="font-size:1.05rem" data-ar="مواعيد مرنة">Flexible schedules</h3><p style="color:var(--muted);font-size:.9rem" data-ar="دورات طويلة وورش قصيرة.">Long courses and short workshops.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Programs -->
+    <section class="section off" id="programs">
+      <div class="container">
+        <div class="section-head split">
+          <div class="reveal">
+            <span class="eyebrow" data-ar="البرامج التدريبية">Training programs</span>
+            <h2 data-ar="اختر <span class='accent'>مسارك</span>">Choose your <span class="accent">path</span></h2>
+          </div>
+          <div class="filters reveal" id="academyTabs" style="margin:0"></div>
+        </div>
+        <div class="grid grid-3" id="coursesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="section dark">
+      <div class="grid-bg"></div>
+      <div class="container split" style="position:relative">
+        <div class="reveal">
+          <span class="eyebrow" data-ar="الشهادات">Certificates</span>
+          <h2 data-ar="شهادات <span class='accent'>يمكن التحقق منها</span>">Certificates <span class="accent">anyone can verify</span></h2>
+          <p class="lead" data-ar="كل متدرب يُكمل برنامجاً يحصل على شهادة تحمل رقم تحقق فريداً ورمز QR، ويمكن لأي جهة التحقق منها عبر صفحة التحقق العامة.">Every trainee who completes a program receives a certificate with a unique verification number and QR code that any employer can check on our public verification page.</p>
+          <a href="verify.html" class="btn btn-primary" style="margin-top:28px"><span data-ar="التحقق من شهادة">Verify a certificate</span> <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="card reveal" data-delay="1" style="padding:40px;border-color:rgba(124,242,156,.35)">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px">
+            <img src="image/logo-mark.png" alt="TechNova" style="height:30px;filter:invert(1)">
+            <span class="level" data-ar="شهادة إتمام">Certificate of completion</span>
+          </div>
+          <p style="font-size:.85rem" data-ar="تُمنح هذه الشهادة إلى">This certificate is awarded to</p>
+          <h3 style="font-size:1.6rem;margin:6px 0 14px" data-ar="اسم المتدرب">Trainee Name</h3>
+          <p style="font-size:.9rem" data-ar="لإتمامه بنجاح دورة أساسيات الأمن السيبراني">for successfully completing Cybersecurity Fundamentals</p>
+          <div style="display:flex;justify-content:space-between;align-items:end;margin-top:30px;padding-top:20px;border-top:1px solid var(--line-dark)">
+            <div><small style="color:var(--muted-dark)" data-ar="رقم التحقق">Verification No.</small><div style="font-family:'JetBrains Mono',monospace;color:var(--green);font-weight:600">TN-2026-0001</div></div>
+            <div style="width:56px;height:56px;border-radius:8px;background:repeating-conic-gradient(var(--white) 0 25%, var(--black) 0 50%) 0 0/14px 14px;opacity:.9"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
