@@ -62,7 +62,7 @@
     ["projects.html", "Projects", "مشاريعنا", "projects"],
     ["academy.html", "Academy", "الأكاديمية", "academy"],
     ["verify.html", "Verify", "التحقق", "verify"],
-    ["leadership.html", "Leadership", "القيادة", "leadership"],
+    ["leadership.html", "Our Team", "فريقنا", "leadership"],
     ["careers.html", "Careers", "الوظائف", "careers"],
     ["blog.html", "Blog", "المدونة", "blog"],
     ["contact.html", "Contact", "تواصل", "contact"]
@@ -77,7 +77,7 @@
         <div class="container nav">
           <a href="index.html" class="logo" aria-label="TechNova">
             <img src="image/logo-mark.png" alt="">
-            <span class="logo-copy"><strong>TECHNOVA</strong><span>EXPLORE · BUILD · SECURE</span></span>
+            <span class="logo-copy"><strong>TECHNOVA</strong><span>EXPLORE · BUILD · INNOVATE</span></span>
           </a>
           <nav class="nav-links" id="navLinks">
             ${NAV.map(([href, en, ar, key]) => `<a href="${href}" class="${key === page ? "active" : ""}" data-ar="${ar}">${en}</a>`).join("")}
@@ -100,8 +100,9 @@
         <div class="container">
           <div class="footer-top">
             <div class="footer-about">
-              <a href="index.html" class="logo"><img src="image/logo-mark.png" alt=""><span class="logo-copy"><strong>TECHNOVA</strong><span>EXPLORE · BUILD · SECURE</span></span></a>
-              <p data-ar="شركة تقنية متخصصة في الأمن السيبراني وتطوير البرمجيات والذكاء الاصطناعي والتدريب التقني.">A technology company specialized in cybersecurity, software development, artificial intelligence and technical training.</p>
+              <a href="index.html" class="logo"><img src="image/logo-mark.png" alt=""><span class="logo-copy"><strong>TECHNOVA</strong><span>EXPLORE · BUILD · INNOVATE</span></span></a>
+              <p class="footer-slogan" data-ar="نبتكر المعرفة، ونصنع المستقبل.">We innovate knowledge and build the future.</p>
+              <p data-ar="شركة تقنية متخصصة في تطوير البرمجيات والذكاء الاصطناعي والحلول السحابية والتدريب التقني.">A technology company specialized in software development, artificial intelligence, cloud solutions and technical training.</p>
               <div class="socials">
                 <a href="${s.linkedin}" aria-label="LinkedIn">${ICONS.linkedin}</a>
                 <a href="${s.x}" aria-label="X">${ICONS.x}</a>
@@ -114,7 +115,7 @@
               <h4 data-ar="الشركة">Company</h4>
               <ul>
                 <li><a href="about.html" data-ar="من نحن">About us</a></li>
-                <li><a href="leadership.html" data-ar="القيادة والفريق">Leadership & team</a></li>
+                <li><a href="leadership.html" data-ar="فريقنا">Our team</a></li>
                 <li><a href="careers.html" data-ar="انضم إلينا">Careers</a></li>
                 <li><a href="blog.html" data-ar="الأخبار والمقالات">Blog & news</a></li>
                 <li><a href="contact.html" data-ar="تواصل معنا">Contact</a></li>
@@ -132,7 +133,7 @@
             </div>
             <div>
               <h4 data-ar="النشرة البريدية">Newsletter</h4>
-              <p style="font-size:.9rem;margin-bottom:14px" data-ar="احصل على آخر المقالات الأمنية وأخبار الدورات.">Get the latest security articles and course news.</p>
+              <p style="font-size:.9rem;margin-bottom:14px" data-ar="احصل على آخر المقالات التقنية وأخبار الدورات.">Get the latest tech articles and course news.</p>
               <form class="newsletter" id="newsletter" novalidate>
                 <input type="email" placeholder="your@email.com" aria-label="Email" required>
                 <button type="submit" data-ar="اشترك">Subscribe</button>
@@ -277,8 +278,8 @@
     const el = $("#typed");
     if (!el) return;
     const words = {
-      en: ["Cybersecurity", "Software", "Artificial Intelligence", "Digital Intelligence"],
-      ar: ["الأمن السيبراني", "البرمجيات", "الذكاء الاصطناعي", "الاستخبارات الرقمية"]
+      en: ["Software", "Artificial Intelligence", "Cloud Solutions", "Digital Transformation"],
+      ar: ["البرمجيات", "الذكاء الاصطناعي", "الحلول السحابية", "التحول الرقمي"]
     };
     let wi = 0, ci = 0, del = false, curLang = lang;
     (function tick() {
@@ -298,14 +299,14 @@
     const body = $("#terminal");
     if (!body) return;
     const lines = [
-      '<span class="p">technova@sec:~$</span> nova scan --target client.app',
-      '<span class="dim">[*] Enumerating attack surface...</span>',
-      '<span class="dim">[*] 142 endpoints discovered</span>',
-      '<span class="dim">[*] Running OWASP Top 10 checks...</span>',
-      '<span class="ok">[+] 3 issues found · 3 patched</span>',
-      '<span class="ok">[+] TLS 1.3 · HSTS · CSP enabled</span>',
-      '<span class="p">technova@sec:~$</span> nova status',
-      '<span class="ok">✔ System secured. Threat level: LOW</span>'
+      '<span class="p">technova@dev:~$</span> nova deploy --app client-portal',
+      '<span class="dim">[*] Building web & mobile apps...</span>',
+      '<span class="dim">[*] Running 248 automated tests...</span>',
+      '<span class="dim">[*] Training recommendation model...</span>',
+      '<span class="ok">[+] All tests passed · model accuracy 94%</span>',
+      '<span class="ok">[+] Deployed to cloud · 3 regions</span>',
+      '<span class="p">technova@dev:~$</span> nova status',
+      '<span class="ok">✔ App live. Uptime: 99.99%</span>'
     ];
     body.innerHTML = lines.map((l) => `<div class="ln">${l}</div>`).join("");
     $$(".ln", body).forEach((ln, i) => setTimeout(() => ln.classList.add("show"), 600 + i * 550));
@@ -637,7 +638,7 @@
     if (!donut) return;
 
     // Projects by field (donut)
-    const colors = { security: "#07090A", osint: "#16803F", ai: "#7CF29C", software: "#C9D2CF" };
+    const colors = { software: "#C9D2CF", ai: "#7CF29C", data: "#16803F", security: "#07090A" };
     const counts = {};
     PROJECTS.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
     const cats = Object.keys(colors).filter((k) => counts[k]);
@@ -700,7 +701,7 @@
     const t = $("#team");
     if (t) t.innerHTML = TEAM.map((p, i) => `
       <article class="card member-card reveal" data-delay="${(i % 4) + 1}">
-        <div class="avatar" style="width:70px;height:70px">${ICONS.users.replace("<svg", '<svg style="width:28px;height:28px"')}</div>
+        <div class="avatar">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p.name))}" loading="lazy">` : ICONS.users.replace("<svg", '<svg style="width:32px;height:32px"')}</div>
         <h3 style="font-size:1.05rem">${esc(L(p.name))}</h3><div class="pos">${esc(L(p.role))}</div>
       </article>`).join("");
   }

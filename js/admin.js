@@ -42,11 +42,11 @@
   /* ---------------- Demo data (replace with API) ---------------- */
   const REG_DEMO = [18, 26, 22, 34, 41, 52];
   const MESSAGES = [
-    { id: "m1", type: "contact", date: offsetDate(0), from: { en: "Ahmad K.", ar: "أحمد ك." }, subject: { en: "Penetration test for our web app", ar: "اختبار اختراق لتطبيق الويب الخاص بنا" }, text: { en: "We are launching a customer portal next month and would like a full security assessment before go-live. Can you share your process and timeline?", ar: "نطلق بوابة للعملاء الشهر القادم ونرغب بتقييم أمني كامل قبل الإطلاق. هل يمكنكم مشاركة آلية العمل والجدول الزمني؟" } },
-    { id: "m2", type: "registration", date: offsetDate(-1), from: { en: "Lina S.", ar: "لينا س." }, subject: { en: "Registration: Cybersecurity Fundamentals", ar: "تسجيل: أساسيات الأمن السيبراني" }, text: { en: "Level: Beginner. Prefers evening sessions.", ar: "المستوى: مبتدئ. تفضّل الجلسات المسائية." } },
-    { id: "m3", type: "careers", date: offsetDate(-2), from: { en: "Omar H.", ar: "عمر ح." }, subject: { en: "Application: SOC Analyst", ar: "طلب توظيف: محلل مركز العمليات الأمنية" }, text: { en: "CV attached. Two years of experience with SIEM tools and incident triage.", ar: "السيرة الذاتية مرفقة. خبرة سنتين في أدوات SIEM وفرز الحوادث." } },
+    { id: "m1", type: "contact", date: offsetDate(0), from: { en: "Ahmad K.", ar: "أحمد ك." }, subject: { en: "Mobile app for our customer portal", ar: "تطبيق جوال لبوابة العملاء" }, text: { en: "We want to launch a mobile app for our customer portal in the next quarter. Can you share your process, timeline and an estimated budget?", ar: "نرغب بإطلاق تطبيق جوال لبوابة العملاء خلال الربع القادم. هل يمكنكم مشاركة آلية العمل والجدول الزمني والميزانية التقديرية؟" } },
+    { id: "m2", type: "registration", date: offsetDate(-1), from: { en: "Lina S.", ar: "لينا س." }, subject: { en: "Registration: Full-Stack Web Development", ar: "تسجيل: تطوير الويب المتكامل Full-Stack" }, text: { en: "Level: Beginner. Prefers evening sessions.", ar: "المستوى: مبتدئ. تفضّل الجلسات المسائية." } },
+    { id: "m3", type: "careers", date: offsetDate(-2), from: { en: "Omar H.", ar: "عمر ح." }, subject: { en: "Application: Full-Stack Developer", ar: "طلب توظيف: مطور ويب متكامل" }, text: { en: "CV attached. Two years of experience with React, Node.js and PostgreSQL.", ar: "السيرة الذاتية مرفقة. خبرة سنتين في React و Node.js و PostgreSQL." } },
     { id: "m4", type: "contact", date: offsetDate(-3), from: { en: "Noor Tech Co.", ar: "شركة نور تك" }, subject: { en: "AI chatbot for customer support", ar: "روبوت محادثة ذكي لدعم العملاء" }, text: { en: "Looking for an Arabic-first chatbot integrated with our helpdesk. Please send a quote.", ar: "نبحث عن روبوت محادثة يدعم العربية أولاً ومربوط بنظام الدعم لدينا. يرجى إرسال عرض سعر." } },
-    { id: "m5", type: "registration", date: offsetDate(-5), from: { en: "Yousef A.", ar: "يوسف ع." }, subject: { en: "Registration: OSINT Investigations", ar: "تسجيل: تحقيقات المصادر المفتوحة OSINT" }, text: { en: "Level: Intermediate.", ar: "المستوى: متوسط." } },
+    { id: "m5", type: "registration", date: offsetDate(-5), from: { en: "Yousef A.", ar: "يوسف ع." }, subject: { en: "Registration: Data Analysis & Power BI", ar: "تسجيل: تحليل البيانات و Power BI" }, text: { en: "Level: Intermediate.", ar: "المستوى: متوسط." } },
     { id: "m6", type: "careers", date: offsetDate(-8), from: { en: "Sara M.", ar: "سارة م." }, subject: { en: "Application: UI/UX Designer", ar: "طلب توظيف: مصمم واجهات وتجربة مستخدم" }, text: { en: "Portfolio link included in the CV.", ar: "رابط معرض الأعمال موجود في السيرة الذاتية." } }
   ];
   const MSG_TYPES = {
@@ -126,7 +126,7 @@
   }
 
   function renderProjChart() {
-    const colors = { security: "#07090A", osint: "#16803F", ai: "#7CF29C", software: "#9AA6A2" };
+    const colors = { software: "#9AA6A2", ai: "#7CF29C", data: "#16803F", security: "#07090A" };
     const counts = {};
     PROJECTS.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
     const entries = Object.keys(colors).filter((k) => counts[k]).map((k) => [k, counts[k]]);

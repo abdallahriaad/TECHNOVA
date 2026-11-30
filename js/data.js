@@ -38,7 +38,9 @@ const ICONS = {
   heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>',
   book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
   target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
+  layout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>'
 };
 
 /* ---------- Contact info (edit here) ---------- */
@@ -52,157 +54,157 @@ const CONTACT = {
 /* ---------- Services ---------- */
 const SERVICES = [
   {
-    id: "cybersecurity", icon: "shield",
-    title: { en: "Cybersecurity", ar: "الأمن السيبراني" },
-    short: { en: "Penetration testing, vulnerability assessment and incident response that keep attackers out.", ar: "اختبار الاختراق وتقييم الثغرات والاستجابة للحوادث لإبقاء المهاجمين خارج أنظمتك." },
-    desc: { en: "We assess your systems the way a real attacker would, then help you close every gap. From web and network penetration testing to 24/7 monitoring and incident response, we protect what matters most to your business.", ar: "نفحص أنظمتك بالطريقة التي يفكر بها المهاجم الحقيقي، ثم نساعدك على سد كل ثغرة. من اختبار اختراق الويب والشبكات إلى المراقبة على مدار الساعة والاستجابة للحوادث، نحمي ما يهم عملك أكثر." },
-    features: { en: ["Web & network penetration testing", "Vulnerability assessment", "Incident response", "Security monitoring (SOC)"], ar: ["اختبار اختراق الويب والشبكات", "تقييم الثغرات الأمنية", "الاستجابة للحوادث", "المراقبة الأمنية (SOC)"] }
-  },
-  {
-    id: "infosec", icon: "lock",
-    title: { en: "Information Security", ar: "أمن المعلومات" },
-    short: { en: "Policies, risk management and compliance that protect your data end to end.", ar: "سياسات وإدارة مخاطر وامتثال لحماية بياناتك من البداية إلى النهاية." },
-    desc: { en: "Security is more than technology. We build information security programs: risk assessments, security policies, data classification, access control and compliance with international standards such as ISO 27001.", ar: "الأمن ليس تقنية فقط. نبني برامج أمن معلومات متكاملة: تقييم المخاطر، السياسات الأمنية، تصنيف البيانات، التحكم بالوصول، والامتثال للمعايير الدولية مثل ISO 27001." },
-    features: { en: ["Risk assessment & management", "Security policies & procedures", "ISO 27001 readiness", "Security awareness training"], ar: ["تقييم وإدارة المخاطر", "السياسات والإجراءات الأمنية", "التأهيل لمعيار ISO 27001", "التوعية الأمنية للموظفين"] }
-  },
-  {
     id: "software", icon: "code",
     title: { en: "Software Development", ar: "تطوير البرمجيات" },
-    short: { en: "Secure web, mobile and enterprise applications built to scale.", ar: "تطبيقات ويب وجوال وأنظمة مؤسسية آمنة وقابلة للتوسع." },
-    desc: { en: "We design and build modern software with security built in from day one: web platforms, mobile apps, dashboards, APIs and custom enterprise systems.", ar: "نصمم ونبني برمجيات حديثة مع دمج الأمان منذ اليوم الأول: منصات ويب، تطبيقات جوال، لوحات تحكم، واجهات API، وأنظمة مؤسسية مخصصة." },
-    features: { en: ["Web platforms & portals", "Mobile applications", "APIs & integrations", "Secure SDLC"], ar: ["منصات وبوابات الويب", "تطبيقات الهواتف الذكية", "واجهات API والتكامل", "دورة تطوير آمنة SDLC"] }
+    short: { en: "Web, mobile and enterprise applications built to perform and scale.", ar: "تطبيقات ويب وجوال وأنظمة مؤسسية عالية الأداء وقابلة للتوسع." },
+    desc: { en: "We design and build modern software that solves real business problems: web platforms, mobile apps, dashboards, APIs and custom enterprise systems — delivered in agile iterations with clean, maintainable code.", ar: "نصمم ونبني برمجيات حديثة تحل مشكلات أعمال حقيقية: منصات ويب، تطبيقات جوال، لوحات تحكم، واجهات API، وأنظمة مؤسسية مخصصة — نسلّمها بمراحل مرنة وبكود نظيف وسهل الصيانة." },
+    features: { en: ["Web platforms & portals", "iOS & Android apps", "APIs & system integration", "Enterprise systems (ERP / CRM)"], ar: ["منصات وبوابات الويب", "تطبيقات iOS و Android", "واجهات API وتكامل الأنظمة", "أنظمة مؤسسية (ERP / CRM)"] }
   },
   {
     id: "ai", icon: "ai",
     title: { en: "Artificial Intelligence", ar: "الذكاء الاصطناعي" },
     short: { en: "Machine learning and AI solutions that turn your data into decisions.", ar: "حلول تعلم الآلة والذكاء الاصطناعي التي تحوّل بياناتك إلى قرارات." },
-    desc: { en: "From intelligent chatbots to predictive analytics and computer vision, we build practical AI solutions that automate work and uncover insights hidden in your data.", ar: "من المساعدات الذكية إلى التحليلات التنبؤية والرؤية الحاسوبية، نبني حلول ذكاء اصطناعي عملية تؤتمت العمل وتكشف الرؤى المخفية في بياناتك." },
-    features: { en: ["Machine learning models", "AI assistants & chatbots", "Computer vision", "AI-powered threat detection"], ar: ["نماذج تعلم الآلة", "المساعدات الذكية والدردشة", "الرؤية الحاسوبية", "كشف التهديدات بالذكاء الاصطناعي"] }
+    desc: { en: "From intelligent assistants to predictive analytics and computer vision, we build practical AI solutions that automate work, improve customer experience and uncover insights hidden in your data.", ar: "من المساعدات الذكية إلى التحليلات التنبؤية والرؤية الحاسوبية، نبني حلول ذكاء اصطناعي عملية تؤتمت العمل وتحسّن تجربة العملاء وتكشف الرؤى المخفية في بياناتك." },
+    features: { en: ["Machine learning models", "AI assistants & chatbots", "Computer vision", "Process automation"], ar: ["نماذج تعلم الآلة", "المساعدات الذكية والدردشة", "الرؤية الحاسوبية", "أتمتة العمليات"] }
   },
   {
-    id: "osint", icon: "radar",
-    title: { en: "OSINT & Digital Intelligence", ar: "الاستخبارات الرقمية OSINT" },
-    short: { en: "Open-source intelligence and digital investigations done ethically.", ar: "استخبارات المصادر المفتوحة والتحقيقات الرقمية بأسلوب أخلاقي." },
-    desc: { en: "We collect and analyze publicly available information to map your digital footprint, detect brand impersonation and data leaks, and support digital investigations.", ar: "نجمع ونحلل المعلومات المتاحة للعامة لرسم بصمتك الرقمية، واكتشاف انتحال العلامة التجارية وتسريب البيانات، ودعم التحقيقات الرقمية." },
-    features: { en: ["Digital footprint analysis", "Threat intelligence", "Data leak monitoring", "Digital investigations"], ar: ["تحليل البصمة الرقمية", "استخبارات التهديدات", "رصد تسريب البيانات", "التحقيقات الرقمية"] }
+    id: "data", icon: "chart",
+    title: { en: "Data & Business Intelligence", ar: "البيانات وذكاء الأعمال" },
+    short: { en: "Dashboards, reports and analytics that show what's really happening in your business.", ar: "لوحات وتقارير وتحليلات تُظهر ما يحدث فعلاً في عملك." },
+    desc: { en: "We collect, clean and connect your data, then turn it into clear dashboards and reports. Your teams get one reliable source of truth and the numbers they need to make faster, better decisions.", ar: "نجمع بياناتك وننظفها ونربطها، ثم نحوّلها إلى لوحات وتقارير واضحة. تحصل فرقك على مصدر موحّد وموثوق للأرقام التي تحتاجها لاتخاذ قرارات أسرع وأدق." },
+    features: { en: ["Interactive dashboards", "Data warehousing & pipelines", "Reporting & KPIs", "Data analysis & insights"], ar: ["لوحات بيانات تفاعلية", "مستودعات البيانات وخطوط المعالجة", "التقارير ومؤشرات الأداء", "تحليل البيانات واستخلاص الرؤى"] }
+  },
+  {
+    id: "solutions", icon: "cloud",
+    title: { en: "Cloud & Infrastructure", ar: "الحوسبة السحابية والبنية التحتية" },
+    short: { en: "Cloud, servers and networks set up to run reliably and grow with you.", ar: "حوسبة سحابية وخوادم وشبكات تعمل بثبات وتنمو مع عملك." },
+    desc: { en: "We plan, migrate and manage your infrastructure: cloud hosting, servers, networks, DevOps pipelines, backup and disaster recovery — plus ongoing technical support so your systems stay up.", ar: "نخطط وننقل وندير بنيتك التحتية: الاستضافة السحابية، الخوادم، الشبكات، خطوط DevOps، النسخ الاحتياطي والتعافي من الكوارث — مع دعم فني مستمر لتبقى أنظمتك تعمل دون انقطاع." },
+    features: { en: ["Cloud migration & hosting", "DevOps & CI/CD", "Network design & setup", "Managed IT support"], ar: ["الانتقال والاستضافة السحابية", "DevOps والتكامل والنشر المستمر", "تصميم وتجهيز الشبكات", "الدعم الفني المُدار"] }
+  },
+  {
+    id: "design", icon: "layout",
+    title: { en: "UI/UX & Product Design", ar: "تصميم المنتجات وتجربة المستخدم" },
+    short: { en: "Interfaces people enjoy using, designed around your users and goals.", ar: "واجهات يستمتع الناس باستخدامها، مصممة حول مستخدميك وأهدافك." },
+    desc: { en: "We research your users, map their journeys and design clear, accessible interfaces — from early wireframes to polished, developer-ready design systems for web and mobile.", ar: "ندرس مستخدميك ونرسم رحلتهم ونصمم واجهات واضحة وسهلة الوصول — من النماذج الأولية إلى أنظمة تصميم متكاملة جاهزة للتطوير على الويب والجوال." },
+    features: { en: ["User research", "Wireframes & prototypes", "UI design for web & mobile", "Design systems"], ar: ["أبحاث المستخدمين", "النماذج الأولية والتفاعلية", "تصميم واجهات الويب والجوال", "أنظمة التصميم"] }
   },
   {
     id: "consulting", icon: "consult",
-    title: { en: "IT Consulting", ar: "الاستشارات التقنية" },
-    short: { en: "Expert guidance to plan, modernize and secure your technology.", ar: "استشارات خبيرة لتخطيط وتحديث وتأمين بنيتك التقنية." },
-    desc: { en: "Our consultants help you make the right technology decisions: digital transformation roadmaps, architecture reviews, cloud strategy and security posture improvement.", ar: "يساعدك مستشارونا في اتخاذ القرارات التقنية الصحيحة: خطط التحول الرقمي، مراجعة البنى التقنية، استراتيجية الحوسبة السحابية، وتحسين الوضع الأمني." },
-    features: { en: ["Digital transformation", "Architecture review", "Cloud strategy", "Technology audits"], ar: ["التحول الرقمي", "مراجعة البنية التقنية", "استراتيجية السحابة", "التدقيق التقني"] }
+    title: { en: "IT Consulting & Digital Transformation", ar: "الاستشارات التقنية والتحول الرقمي" },
+    short: { en: "Expert guidance to plan, modernize and get the most out of your technology.", ar: "استشارات خبيرة لتخطيط وتحديث بنيتك التقنية والاستفادة القصوى منها." },
+    desc: { en: "Our consultants help you make the right technology decisions: digital transformation roadmaps, process automation, architecture reviews, cloud strategy and choosing the right tools for your team.", ar: "يساعدك مستشارونا في اتخاذ القرارات التقنية الصحيحة: خطط التحول الرقمي، أتمتة الإجراءات، مراجعة البنى التقنية، استراتيجية الحوسبة السحابية، واختيار الأدوات المناسبة لفريقك." },
+    features: { en: ["Digital transformation roadmaps", "Architecture review", "Cloud strategy", "Technology audits"], ar: ["خطط التحول الرقمي", "مراجعة البنية التقنية", "استراتيجية السحابة", "التدقيق التقني"] }
   },
   {
-    id: "solutions", icon: "tools",
-    title: { en: "Technical Solutions", ar: "الحلول التقنية" },
-    short: { en: "Infrastructure, networks and support solutions tailored to you.", ar: "حلول بنية تحتية وشبكات ودعم فني مصممة لاحتياجاتك." },
-    desc: { en: "We deliver end-to-end technical solutions: network design, server and cloud infrastructure, backup and disaster recovery, and ongoing technical support.", ar: "نقدم حلولاً تقنية متكاملة: تصميم الشبكات، البنية التحتية للخوادم والسحابة، النسخ الاحتياطي والتعافي من الكوارث، والدعم الفني المستمر." },
-    features: { en: ["Network design & setup", "Cloud & server infrastructure", "Backup & disaster recovery", "Managed IT support"], ar: ["تصميم وتجهيز الشبكات", "البنية السحابية والخوادم", "النسخ الاحتياطي والتعافي", "الدعم الفني المُدار"] }
+    id: "cybersecurity", icon: "shield",
+    title: { en: "Cybersecurity", ar: "الأمن السيبراني" },
+    short: { en: "Security assessments and best practices that keep your systems and data protected.", ar: "تقييمات أمنية وأفضل الممارسات لحماية أنظمتك وبياناتك." },
+    desc: { en: "Security is part of everything we build. We also help organizations assess and strengthen their systems: penetration testing, vulnerability assessment, security policies and ISO 27001 readiness.", ar: "الأمان جزء من كل ما نبنيه. كما نساعد المؤسسات على تقييم أنظمتها وتعزيزها: اختبار الاختراق، تقييم الثغرات، السياسات الأمنية، والتأهيل لمعيار ISO 27001." },
+    features: { en: ["Penetration testing", "Vulnerability assessment", "Security policies & compliance", "Security awareness training"], ar: ["اختبار الاختراق", "تقييم الثغرات الأمنية", "السياسات الأمنية والامتثال", "التوعية الأمنية للموظفين"] }
   }
 ];
 
 /* ---------- Projects ---------- */
 const PROJECTS = [
   {
-    id: 1, icon: "shield", category: "security", image: "",
-    title: { en: "SentinelScan", ar: "سنتينل سكان" },
-    short: { en: "Automated web vulnerability scanner with clear, prioritized reports.", ar: "ماسح آلي لثغرات مواقع الويب مع تقارير واضحة ومرتبة حسب الأولوية." },
-    details: { en: "SentinelScan crawls web applications, detects OWASP Top 10 vulnerabilities and generates executive and technical reports with remediation steps.", ar: "يقوم SentinelScan بفحص تطبيقات الويب واكتشاف ثغرات OWASP Top 10 وإنشاء تقارير تنفيذية وتقنية مع خطوات المعالجة." },
-    tech: ["Python", "FastAPI", "PostgreSQL", "Docker"], github: "#", link: ""
+    id: 1, icon: "ai", category: "ai", image: "",
+    title: { en: "NovaAssist", ar: "نوفا أسيست" },
+    short: { en: "Bilingual AI assistant that answers customers 24/7 in Arabic and English.", ar: "مساعد ذكي ثنائي اللغة يرد على العملاء على مدار الساعة بالعربية والإنجليزية." },
+    details: { en: "NovaAssist connects to a company's knowledge base and answers customer questions on the website, WhatsApp and social media, handing complex cases to a human agent with full context.", ar: "يتصل NovaAssist بقاعدة معرفة الشركة ويجيب عن أسئلة العملاء عبر الموقع وواتساب ومنصات التواصل، ويحوّل الحالات المعقدة إلى موظف بشري مع كامل السياق." },
+    tech: ["Python", "LLMs", "FastAPI", "React"], github: "#", link: "#"
   },
   {
-    id: 2, icon: "radar", category: "osint",
-    title: { en: "TraceLens", ar: "تريس لينز" },
-    short: { en: "OSINT toolkit for mapping an organization's digital footprint.", ar: "أداة OSINT لرسم البصمة الرقمية للمؤسسات." },
-    details: { en: "TraceLens gathers domains, exposed services, leaked credentials and social presence into one interactive graph to help security teams reduce their attack surface.", ar: "يجمع TraceLens النطاقات والخدمات المكشوفة وبيانات الاعتماد المسربة والحضور الاجتماعي في رسم تفاعلي واحد لمساعدة فرق الأمن على تقليل سطح الهجوم." },
-    tech: ["Python", "Neo4j", "React"], github: "#", link: ""
-  },
-  {
-    id: 3, icon: "ai", category: "ai",
-    title: { en: "PhishGuard AI", ar: "فيش جارد AI" },
-    short: { en: "Machine-learning model that detects phishing emails and URLs.", ar: "نموذج تعلم آلة يكتشف رسائل وروابط التصيد الاحتيالي." },
-    details: { en: "PhishGuard AI analyzes email content, headers and URLs with a trained classifier and flags phishing attempts in real time through a browser extension and API.", ar: "يحلل PhishGuard AI محتوى البريد والترويسات والروابط باستخدام مصنّف مُدرَّب ويكشف محاولات التصيد لحظياً عبر إضافة للمتصفح وواجهة API." },
-    tech: ["TensorFlow", "Python", "Node.js", "Chrome API"], github: "#", link: "#"
-  },
-  {
-    id: 4, icon: "code", category: "software",
+    id: 2, icon: "code", category: "software",
     title: { en: "EduNova Platform", ar: "منصة إديونوفا" },
     short: { en: "Learning management platform for courses, trainees and certificates.", ar: "منصة لإدارة التعلم تشمل الدورات والمتدربين والشهادات." },
     details: { en: "A complete learning platform with course management, online registration, progress tracking and verifiable digital certificates with QR codes.", ar: "منصة تعليمية متكاملة تشمل إدارة الدورات والتسجيل الإلكتروني ومتابعة التقدم وإصدار شهادات رقمية قابلة للتحقق برمز QR." },
     tech: ["Next.js", "Supabase", "Tailwind"], github: "", link: "#"
   },
   {
-    id: 5, icon: "cloud", category: "software",
-    title: { en: "VaultSync", ar: "فولت سينك" },
-    short: { en: "Encrypted backup and file-sharing service for small businesses.", ar: "خدمة نسخ احتياطي ومشاركة ملفات مشفرة للشركات الصغيرة." },
-    details: { en: "VaultSync encrypts files on the client before upload, supports versioning and secure sharing links with expiry, and keeps an audit log of every action.", ar: "يقوم VaultSync بتشفير الملفات على جهاز المستخدم قبل الرفع، ويدعم الإصدارات وروابط المشاركة الآمنة محددة المدة، ويحتفظ بسجل تدقيق لكل عملية." },
-    tech: ["Go", "AWS S3", "React", "AES-256"], github: "#", link: ""
+    id: 3, icon: "chart", category: "data",
+    title: { en: "InsightBoard", ar: "إنسايت بورد" },
+    short: { en: "Business intelligence dashboard that unifies sales, stock and finance data.", ar: "لوحة ذكاء أعمال توحّد بيانات المبيعات والمخزون والمالية." },
+    details: { en: "InsightBoard pulls data from POS, ERP and spreadsheets into one warehouse and presents live KPIs, trends and automated weekly reports for management.", ar: "يجمع InsightBoard البيانات من أنظمة نقاط البيع و ERP والجداول في مستودع واحد، ويعرض مؤشرات أداء حية واتجاهات وتقارير أسبوعية آلية للإدارة." },
+    tech: ["Python", "PostgreSQL", "dbt", "Power BI"], github: "#", link: ""
   },
   {
-    id: 6, icon: "eye", category: "ai",
-    title: { en: "ThreatPulse", ar: "ثريت بلس" },
-    short: { en: "Real-time security dashboard with AI-assisted anomaly detection.", ar: "لوحة أمنية لحظية مع كشف الأنماط الشاذة بمساعدة الذكاء الاصطناعي." },
-    details: { en: "ThreatPulse collects logs from servers and network devices, visualizes them in a live dashboard and uses anomaly detection to raise early alerts.", ar: "يجمع ThreatPulse السجلات من الخوادم وأجهزة الشبكة ويعرضها في لوحة حية ويستخدم كشف الأنماط الشاذة لإطلاق تنبيهات مبكرة." },
-    tech: ["Elastic", "Python", "Grafana", "Kafka"], github: "#", link: "#"
+    id: 4, icon: "cloud", category: "software",
+    title: { en: "VaultSync", ar: "فولت سينك" },
+    short: { en: "Cloud backup and file-sharing service for small businesses.", ar: "خدمة سحابية للنسخ الاحتياطي ومشاركة الملفات للشركات الصغيرة." },
+    details: { en: "VaultSync syncs files across devices, supports versioning and sharing links with expiry, and encrypts everything before upload.", ar: "يزامن VaultSync الملفات بين الأجهزة، ويدعم الإصدارات وروابط المشاركة محددة المدة، ويشفّر كل شيء قبل الرفع." },
+    tech: ["Go", "AWS S3", "React"], github: "#", link: ""
+  },
+  {
+    id: 5, icon: "eye", category: "ai",
+    title: { en: "VisionCheck", ar: "فيجن تشيك" },
+    short: { en: "Computer-vision system that inspects products on the production line.", ar: "نظام رؤية حاسوبية يفحص المنتجات على خط الإنتاج." },
+    details: { en: "VisionCheck uses cameras and a trained model to spot defects in real time, logs every inspection and shows quality trends on a live dashboard.", ar: "يستخدم VisionCheck الكاميرات ونموذجاً مدرّباً لاكتشاف العيوب لحظياً، ويسجّل كل عملية فحص ويعرض اتجاهات الجودة على لوحة حية." },
+    tech: ["PyTorch", "OpenCV", "Python", "Grafana"], github: "#", link: "#"
+  },
+  {
+    id: 6, icon: "shield", category: "security",
+    title: { en: "SentinelScan", ar: "سنتينل سكان" },
+    short: { en: "Automated website health and security checker with clear reports.", ar: "أداة آلية لفحص سلامة وأمان المواقع مع تقارير واضحة." },
+    details: { en: "SentinelScan checks web applications for common vulnerabilities and misconfigurations, then generates clear reports with prioritized fixes for development teams.", ar: "يفحص SentinelScan تطبيقات الويب بحثاً عن الثغرات والإعدادات الخاطئة الشائعة، ثم يُنشئ تقارير واضحة مع إصلاحات مرتبة حسب الأولوية لفرق التطوير." },
+    tech: ["Python", "FastAPI", "PostgreSQL", "Docker"], github: "#", link: ""
   }
 ];
 const PROJECT_CATS = {
   all: { en: "All", ar: "الكل" },
-  security: { en: "Cybersecurity", ar: "أمن سيبراني" },
-  osint: { en: "OSINT", ar: "OSINT" },
+  software: { en: "Software", ar: "برمجيات" },
   ai: { en: "AI", ar: "ذكاء اصطناعي" },
-  software: { en: "Software", ar: "برمجيات" }
+  data: { en: "Data", ar: "بيانات" },
+  security: { en: "Security", ar: "أمن" }
 };
 
 /* ---------- Academy ---------- */
 const COURSES = [
   {
     id: "c1", type: "course", level: { en: "Beginner", ar: "مبتدئ" },
-    title: { en: "Cybersecurity Fundamentals", ar: "أساسيات الأمن السيبراني" },
-    desc: { en: "Start your security career with a solid foundation in networks, threats and defense.", ar: "ابدأ مسيرتك في الأمن بأساس متين في الشبكات والتهديدات وطرق الحماية." },
-    topics: { en: ["Networking basics", "Common attacks & threats", "Linux for security", "Security tools hands-on"], ar: ["أساسيات الشبكات", "الهجمات والتهديدات الشائعة", "لينكس للأمن", "تطبيق عملي على الأدوات"] },
-    duration: { en: "6 weeks", ar: "6 أسابيع" }, date: "2026-12-05", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
+    title: { en: "Full-Stack Web Development", ar: "تطوير الويب المتكامل Full-Stack" },
+    desc: { en: "Build complete web applications from the interface to the database.", ar: "ابنِ تطبيقات ويب كاملة من الواجهة حتى قاعدة البيانات." },
+    topics: { en: ["HTML, CSS & JavaScript", "React", "Node.js & APIs", "Databases & deployment"], ar: ["HTML و CSS و JavaScript", "React", "Node.js وواجهات API", "قواعد البيانات والنشر"] },
+    duration: { en: "8 weeks", ar: "8 أسابيع" }, date: "2026-12-05", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
   },
   {
-    id: "c2", type: "course", level: { en: "Intermediate", ar: "متوسط" },
-    title: { en: "Ethical Hacking & Penetration Testing", ar: "الاختراق الأخلاقي واختبار الاختراق" },
-    desc: { en: "Learn to think like an attacker and test systems legally and professionally.", ar: "تعلّم التفكير كمهاجم واختبار الأنظمة بشكل قانوني واحترافي." },
-    topics: { en: ["Reconnaissance", "Web app hacking", "Exploitation", "Reporting"], ar: ["جمع المعلومات", "اختراق تطبيقات الويب", "استغلال الثغرات", "كتابة التقارير"] },
-    duration: { en: "8 weeks", ar: "8 أسابيع" }, date: "2027-01-10", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
+    id: "c2", type: "course", level: { en: "Beginner", ar: "مبتدئ" },
+    title: { en: "AI & Machine Learning with Python", ar: "الذكاء الاصطناعي وتعلم الآلة بلغة بايثون" },
+    desc: { en: "Build your first machine-learning models with Python, from data to deployment.", ar: "ابنِ أول نماذج تعلم الآلة باستخدام بايثون، من البيانات حتى النشر." },
+    topics: { en: ["Python for data", "Supervised learning", "Neural networks", "Mini project"], ar: ["بايثون لتحليل البيانات", "التعلم الموجّه", "الشبكات العصبية", "مشروع تطبيقي"] },
+    duration: { en: "6 weeks", ar: "6 أسابيع" }, date: "2027-01-10", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
   },
   {
     id: "c3", type: "course", level: { en: "Intermediate", ar: "متوسط" },
-    title: { en: "OSINT Investigations", ar: "تحقيقات المصادر المفتوحة OSINT" },
-    desc: { en: "Collect, verify and analyze open-source information like a professional analyst.", ar: "اجمع المعلومات المفتوحة وتحقق منها وحللها كمحلل محترف." },
-    topics: { en: ["OSINT methodology", "Social media intelligence", "Image & geolocation", "Ethics & legal limits"], ar: ["منهجية OSINT", "استخبارات التواصل الاجتماعي", "تحليل الصور والمواقع", "الأخلاقيات والحدود القانونية"] },
+    title: { en: "Data Analysis & Power BI", ar: "تحليل البيانات و Power BI" },
+    desc: { en: "Clean, analyze and visualize data, and build dashboards decision-makers trust.", ar: "نظّف البيانات وحللها واعرضها، وابنِ لوحات يثق بها صنّاع القرار." },
+    topics: { en: ["Excel & SQL essentials", "Data cleaning", "Power BI dashboards", "Data storytelling"], ar: ["أساسيات Excel و SQL", "تنظيف البيانات", "لوحات Power BI", "عرض البيانات بأسلوب قصصي"] },
     duration: { en: "4 weeks", ar: "4 أسابيع" }, date: "2027-01-20", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
   },
   {
     id: "c4", type: "course", level: { en: "Beginner", ar: "مبتدئ" },
-    title: { en: "AI & Machine Learning with Python", ar: "الذكاء الاصطناعي وتعلم الآلة بلغة بايثون" },
-    desc: { en: "Build your first machine-learning models with Python, from data to deployment.", ar: "ابنِ أول نماذج تعلم الآلة باستخدام بايثون، من البيانات حتى النشر." },
-    topics: { en: ["Python for data", "Supervised learning", "Neural networks", "Mini project"], ar: ["بايثون لتحليل البيانات", "التعلم الموجّه", "الشبكات العصبية", "مشروع تطبيقي"] },
+    title: { en: "Cybersecurity Fundamentals", ar: "أساسيات الأمن السيبراني" },
+    desc: { en: "A solid foundation in networks, common threats and how to defend against them.", ar: "أساس متين في الشبكات والتهديدات الشائعة وطرق الحماية منها." },
+    topics: { en: ["Networking basics", "Common threats", "Linux essentials", "Security best practices"], ar: ["أساسيات الشبكات", "التهديدات الشائعة", "أساسيات لينكس", "أفضل الممارسات الأمنية"] },
     duration: { en: "6 weeks", ar: "6 أسابيع" }, date: "2027-02-01", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
   },
   {
     id: "w1", type: "workshop", level: { en: "Workshop", ar: "ورشة" },
-    title: { en: "Secure Your Social Media", ar: "أمّن حساباتك على التواصل الاجتماعي" },
-    desc: { en: "A practical session on protecting accounts, privacy settings and spotting scams.", ar: "جلسة عملية حول حماية الحسابات وإعدادات الخصوصية واكتشاف الاحتيال." },
-    topics: { en: ["Two-factor authentication", "Privacy settings", "Spotting phishing"], ar: ["المصادقة الثنائية", "إعدادات الخصوصية", "كشف التصيد"] },
-    duration: { en: "3 hours", ar: "3 ساعات" }, date: "2026-12-12", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
+    title: { en: "Build Your First Mobile App", ar: "ابنِ أول تطبيق جوال لك" },
+    desc: { en: "A practical session where you design and build a simple cross-platform app.", ar: "جلسة عملية تصمم فيها وتبني تطبيقاً بسيطاً يعمل على أكثر من منصة." },
+    topics: { en: ["Flutter basics", "Building screens", "Publishing your app"], ar: ["أساسيات Flutter", "بناء الشاشات", "نشر التطبيق"] },
+    duration: { en: "4 hours", ar: "4 ساعات" }, date: "2026-12-12", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
   },
   {
     id: "w2", type: "workshop", level: { en: "Workshop", ar: "ورشة" },
-    title: { en: "Capture The Flag (CTF) Day", ar: "يوم مسابقة التقاط العلم CTF" },
-    desc: { en: "Team-based hacking challenges to sharpen your skills in a safe environment.", ar: "تحديات اختراق جماعية لصقل مهاراتك في بيئة آمنة." },
-    topics: { en: ["Web challenges", "Cryptography", "Forensics"], ar: ["تحديات الويب", "التشفير", "التحليل الجنائي"] },
+    title: { en: "TechNova Hackathon Day", ar: "يوم هاكاثون TechNova" },
+    desc: { en: "Form a team and turn an idea into a working prototype in one day.", ar: "كوّن فريقك وحوّل فكرة إلى نموذج أولي يعمل خلال يوم واحد." },
+    topics: { en: ["Ideation", "Rapid prototyping", "Pitching"], ar: ["توليد الأفكار", "النمذجة السريعة", "عرض المشروع"] },
     duration: { en: "1 day", ar: "يوم واحد" }, date: "2026-12-20", trainer: { en: "TechNova Team", ar: "فريق TechNova" }
   },
   {
     id: "w3", type: "workshop", level: { en: "Workshop", ar: "ورشة" },
     title: { en: "Prompt Engineering for Professionals", ar: "هندسة الأوامر للمحترفين" },
-    desc: { en: "Use AI tools effectively and safely in your daily work.", ar: "استخدم أدوات الذكاء الاصطناعي بفعالية وأمان في عملك اليومي." },
+    desc: { en: "Use AI tools effectively and responsibly in your daily work.", ar: "استخدم أدوات الذكاء الاصطناعي بفعالية ومسؤولية في عملك اليومي." },
     topics: { en: ["Prompt patterns", "AI for productivity", "Data privacy with AI"], ar: ["أنماط كتابة الأوامر", "الذكاء الاصطناعي للإنتاجية", "خصوصية البيانات مع الذكاء الاصطناعي"] },
     duration: { en: "4 hours", ar: "4 ساعات" }, date: "2027-01-05", trainer: { en: "TechNova Trainer", ar: "مدرب TechNova" }
   }
@@ -210,19 +212,19 @@ const COURSES = [
 
 /* ---------- Certificates (demo database) ---------- */
 const CERTIFICATES = [
-  { id: "TN-2026-0001", name: { en: "Sample Trainee One", ar: "متدرب تجريبي 1" }, course: { en: "Cybersecurity Fundamentals", ar: "أساسيات الأمن السيبراني" }, date: "2026-03-15", hours: 48 },
-  { id: "TN-2026-0002", name: { en: "Sample Trainee Two", ar: "متدرب تجريبي 2" }, course: { en: "Ethical Hacking & Penetration Testing", ar: "الاختراق الأخلاقي واختبار الاختراق" }, date: "2026-06-02", hours: 64 },
-  { id: "TN-2026-0003", name: { en: "Sample Trainee Three", ar: "متدرب تجريبي 3" }, course: { en: "OSINT Investigations", ar: "تحقيقات المصادر المفتوحة OSINT" }, date: "2026-08-20", hours: 32 },
-  { id: "TN-2026-0004", name: { en: "Sample Trainee Four", ar: "متدرب تجريبي 4" }, course: { en: "AI & Machine Learning with Python", ar: "الذكاء الاصطناعي وتعلم الآلة بلغة بايثون" }, date: "2026-10-01", hours: 48 }
+  { id: "TN-2026-0001", name: { en: "Sample Trainee One", ar: "متدرب تجريبي 1" }, course: { en: "Full-Stack Web Development", ar: "تطوير الويب المتكامل Full-Stack" }, date: "2026-03-15", hours: 64 },
+  { id: "TN-2026-0002", name: { en: "Sample Trainee Two", ar: "متدرب تجريبي 2" }, course: { en: "AI & Machine Learning with Python", ar: "الذكاء الاصطناعي وتعلم الآلة بلغة بايثون" }, date: "2026-06-02", hours: 48 },
+  { id: "TN-2026-0003", name: { en: "Sample Trainee Three", ar: "متدرب تجريبي 3" }, course: { en: "Data Analysis & Power BI", ar: "تحليل البيانات و Power BI" }, date: "2026-08-20", hours: 32 },
+  { id: "TN-2026-0004", name: { en: "Sample Trainee Four", ar: "متدرب تجريبي 4" }, course: { en: "Cybersecurity Fundamentals", ar: "أساسيات الأمن السيبراني" }, date: "2026-10-01", hours: 48 }
 ];
 
 /* ---------- Blog & News ---------- */
 const POSTS = [
   {
-    id: 1, cat: "tech", icon: "shield", date: "2026-11-10", read: 6, featured: true,
-    title: { en: "10 Security Habits Every Small Business Should Adopt", ar: "10 عادات أمنية يجب أن تتبناها كل شركة صغيرة" },
-    excerpt: { en: "Most breaches start with simple mistakes. Here are ten habits that drastically reduce your risk.", ar: "تبدأ معظم الاختراقات بأخطاء بسيطة. إليك عشر عادات تقلل المخاطر بشكل كبير." },
-    body: { en: ["Most cyber attacks on small businesses are not sophisticated. They exploit weak passwords, unpatched systems and untrained staff.", "Start with multi-factor authentication on every account, keep systems updated automatically, and back up your data following the 3-2-1 rule.", "Finally, train your team regularly. People are your first line of defense when they know what to look for."], ar: ["معظم الهجمات السيبرانية على الشركات الصغيرة ليست معقدة، بل تستغل كلمات المرور الضعيفة والأنظمة غير المحدثة والموظفين غير المدربين.", "ابدأ بتفعيل المصادقة متعددة العوامل على كل الحسابات، وحدّث الأنظمة تلقائياً، واحفظ نسخاً احتياطية وفق قاعدة 3-2-1.", "وأخيراً، درّب فريقك بانتظام. الموظفون هم خط الدفاع الأول عندما يعرفون ما يجب الانتباه إليه."] }
+    id: 1, cat: "tech", icon: "rocket", date: "2026-11-10", read: 6, featured: true,
+    title: { en: "Digital Transformation: Where Should a Small Business Start?", ar: "التحول الرقمي: من أين تبدأ الشركات الصغيرة؟" },
+    excerpt: { en: "You don't need a huge budget to go digital. Start with the processes that cost you the most time.", ar: "لا تحتاج ميزانية ضخمة لتتحول رقمياً. ابدأ بالإجراءات التي تستهلك أكثر وقتك." },
+    body: { en: ["Digital transformation is not about buying new software. It's about finding the slow, manual work in your business and fixing it.", "Start small: move your files and email to the cloud, put sales and stock in one system, and automate repetitive reports.", "Measure the time saved, then move on to the next process. Small wins add up quickly."], ar: ["التحول الرقمي لا يعني شراء برمجيات جديدة، بل اكتشاف الأعمال اليدوية البطيئة في شركتك ومعالجتها.", "ابدأ بخطوات صغيرة: انقل ملفاتك وبريدك إلى السحابة، واجمع المبيعات والمخزون في نظام واحد، وأتمت التقارير المتكررة.", "قِس الوقت الذي وفّرته، ثم انتقل إلى الإجراء التالي. المكاسب الصغيرة تتراكم بسرعة."] }
   },
   {
     id: 2, cat: "news", icon: "rocket", date: "2026-11-01", read: 3,
@@ -232,21 +234,21 @@ const POSTS = [
   },
   {
     id: 3, cat: "events", icon: "calendar", date: "2026-10-22", read: 2,
-    title: { en: "Join Our CTF Day This December", ar: "انضم إلى يوم CTF في ديسمبر" },
-    excerpt: { en: "Form a team and compete in web, crypto and forensics challenges. Registration is open.", ar: "كوّن فريقك وتنافس في تحديات الويب والتشفير والتحليل الجنائي. التسجيل مفتوح الآن." },
-    body: { en: ["Our Capture The Flag day is back. Teams of up to four will solve hands-on challenges in a safe, legal environment.", "Register through the TechNova Academy page."], ar: ["يعود يوم مسابقة التقاط العلم. ستحل الفرق المكونة من أربعة أعضاء كحد أقصى تحديات عملية في بيئة آمنة وقانونية.", "سجّل من خلال صفحة أكاديمية TechNova."] }
+    title: { en: "Join Our Hackathon Day This December", ar: "انضم إلى يوم الهاكاثون في ديسمبر" },
+    excerpt: { en: "Form a team and build a working prototype in one day. Registration is open.", ar: "كوّن فريقك وابنِ نموذجاً أولياً يعمل خلال يوم واحد. التسجيل مفتوح الآن." },
+    body: { en: ["Our Hackathon Day is back. Teams of up to four will turn an idea into a working prototype and pitch it to a panel of judges.", "Register through the TechNova Academy page."], ar: ["يعود يوم الهاكاثون. ستحوّل الفرق المكونة من أربعة أعضاء كحد أقصى فكرةً إلى نموذج أولي يعمل وتعرضه أمام لجنة التحكيم.", "سجّل من خلال صفحة أكاديمية TechNova."] }
   },
   {
     id: 4, cat: "tech", icon: "ai", date: "2026-10-12", read: 7,
-    title: { en: "How AI Is Changing Threat Detection", ar: "كيف يغيّر الذكاء الاصطناعي طرق كشف التهديدات" },
-    excerpt: { en: "From anomaly detection to automated triage: where AI helps defenders today, and where it doesn't.", ar: "من كشف الأنماط الشاذة إلى الفرز الآلي: أين يساعد الذكاء الاصطناعي المدافعين اليوم وأين لا يساعد." },
-    body: { en: ["Security teams face more alerts than they can handle. AI models help by spotting unusual behavior and prioritizing what matters.", "But AI is not a silver bullet: models need quality data, tuning and human oversight to stay effective."], ar: ["تواجه فرق الأمن تنبيهات أكثر مما تستطيع معالجته. تساعد نماذج الذكاء الاصطناعي في رصد السلوك غير المعتاد وترتيب الأولويات.", "لكن الذكاء الاصطناعي ليس حلاً سحرياً: فالنماذج تحتاج إلى بيانات جيدة وضبط مستمر وإشراف بشري لتبقى فعالة."] }
+    title: { en: "5 Practical Ways Businesses Use AI Today", ar: "5 طرق عملية تستخدم بها الشركات الذكاء الاصطناعي اليوم" },
+    excerpt: { en: "From customer support to forecasting: where AI already saves time and money, and where it doesn't yet.", ar: "من خدمة العملاء إلى التنبؤ: أين يوفّر الذكاء الاصطناعي الوقت والمال اليوم، وأين لا يزال محدوداً." },
+    body: { en: ["AI is no longer just for large tech companies. Chat assistants, document processing and sales forecasting are now within reach of small teams.", "But AI is not a silver bullet: models need quality data, clear goals and human oversight to deliver real value."], ar: ["لم يعد الذكاء الاصطناعي حكراً على شركات التقنية الكبرى. المساعدات الذكية ومعالجة المستندات والتنبؤ بالمبيعات أصبحت في متناول الفرق الصغيرة.", "لكن الذكاء الاصطناعي ليس حلاً سحرياً: فالنماذج تحتاج إلى بيانات جيدة وأهداف واضحة وإشراف بشري لتحقق قيمة حقيقية."] }
   },
   {
-    id: 5, cat: "tech", icon: "radar", date: "2026-09-28", read: 5,
-    title: { en: "OSINT Basics: What Your Company Reveals Online", ar: "أساسيات OSINT: ماذا تكشف شركتك على الإنترنت" },
-    excerpt: { en: "Attackers start with public information. Learn how to see your company through their eyes.", ar: "يبدأ المهاجمون بالمعلومات العامة. تعلّم كيف ترى شركتك بعيونهم." },
-    body: { en: ["Job posts, employee profiles, DNS records and old documents can reveal far more than you expect.", "A regular OSINT review helps you find and reduce this exposure before attackers use it."], ar: ["إعلانات الوظائف وملفات الموظفين وسجلات DNS والمستندات القديمة قد تكشف أكثر مما تتوقع.", "تساعدك مراجعة OSINT الدورية على اكتشاف هذا الانكشاف وتقليله قبل أن يستغله المهاجمون."] }
+    id: 5, cat: "tech", icon: "cloud", date: "2026-09-28", read: 5,
+    title: { en: "Cloud or On-Premise? Choosing the Right Setup", ar: "السحابة أم الخوادم المحلية؟ كيف تختار الأنسب" },
+    excerpt: { en: "Cost, control and scalability: a simple guide to deciding where your systems should run.", ar: "التكلفة والتحكم وقابلية التوسع: دليل مبسّط لتحديد أين يجب أن تعمل أنظمتك." },
+    body: { en: ["The cloud gives you flexibility and lower upfront costs; on-premise servers give you full control. Many companies end up with a mix of both.", "Start by listing your workloads, how much they grow and what regulations apply — the right answer usually becomes clear."], ar: ["تمنحك السحابة المرونة وتكلفة بدء أقل، بينما تمنحك الخوادم المحلية تحكماً كاملاً. وكثير من الشركات تنتهي بمزيج من الاثنين.", "ابدأ بحصر أنظمتك ومعدل نموها والأنظمة التنظيمية التي تنطبق عليها — وعادةً ما تتضح الإجابة الصحيحة."] }
   },
   {
     id: 6, cat: "news", icon: "award", date: "2026-09-15", read: 2,
@@ -266,21 +268,21 @@ const POST_CATS = {
 const FOUNDER = {
   name: { en: "Eng. Malek Al-astal", ar: "م. مالك الأسطل" },
   role: { en: "Founder & CEO", ar: "المؤسس والرئيس التنفيذي" },
-  photo: "" /* e.g. "assets/founder.jpg" */
+  photo: "image/team/malek-alastal.jpg"
 };
 const MANAGEMENT = [
   { name: { en: "Member Name", ar: "اسم العضو" }, role: { en: "Chief Technology Officer", ar: "المدير التقني" }, bio: { en: "Leads engineering and product strategy.", ar: "يقود الهندسة واستراتيجية المنتجات." } },
-  { name: { en: "Member Name", ar: "اسم العضو" }, role: { en: "Head of Cybersecurity", ar: "رئيس قسم الأمن السيبراني" }, bio: { en: "Oversees security services and the SOC.", ar: "يشرف على الخدمات الأمنية ومركز العمليات." } },
+  { name: { en: "Member Name", ar: "اسم العضو" }, role: { en: "Head of AI & Data", ar: "رئيس قسم الذكاء الاصطناعي والبيانات" }, bio: { en: "Oversees AI, data and analytics projects.", ar: "يشرف على مشاريع الذكاء الاصطناعي والبيانات والتحليلات." } },
   { name: { en: "Member Name", ar: "اسم العضو" }, role: { en: "Academy Director", ar: "مدير الأكاديمية" }, bio: { en: "Runs training programs and certifications.", ar: "يدير البرامج التدريبية والشهادات." } }
 ];
 const TEAM = [
-  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Penetration Tester", ar: "مختبر اختراق" } },
-  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Full-Stack Developer", ar: "مطور ويب متكامل" } },
+  { name: { en: "Abdallah Riad AbuGhorab", ar: "عبدالله رياض أبو غراب" }, role: { en: "Full-Stack Developer", ar: "مطور ويب متكامل" }, photo: "image/team/abdallah-abughorab.jpg" },
+  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Mobile Developer", ar: "مطور تطبيقات جوال" } },
   { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "AI Engineer", ar: "مهندس ذكاء اصطناعي" } },
-  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "OSINT Analyst", ar: "محلل OSINT" } },
-  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "SOC Analyst", ar: "محلل مركز العمليات الأمنية" } },
+  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Data Analyst", ar: "محلل بيانات" } },
+  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Cloud & DevOps Engineer", ar: "مهندس سحابة و DevOps" } },
   { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "UI/UX Designer", ar: "مصمم واجهات وتجربة مستخدم" } },
-  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "IT Consultant", ar: "مستشار تقني" } },
+  { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Cybersecurity Engineer", ar: "مهندس أمن سيبراني" } },
   { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Training Coordinator", ar: "منسق التدريب" } }
 ];
 
