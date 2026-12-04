@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — TechNova</title>
+  <meta name="description" content="Sign in to your TechNova account to follow your courses, certificates and projects.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="image/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login" data-title-ar="تسجيل الدخول — TechNova">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="auth">
+      <div class="grid-bg"></div><div class="glow g1"></div>
+      <div class="container auth-wrap">
+        <div class="auth-brand reveal">
+          <img src="image/logo-transparent.png" alt="TechNova" class="auth-logo">
+          <h1 data-ar="مرحباً <span class='accent'>بعودتك</span>">Welcome <span class="accent">back</span></h1>
+          <p class="lead" data-ar="سجّل دخولك لمتابعة دوراتك وشهاداتك ومشاريعك مع TechNova.">Sign in to follow your courses, certificates and projects with TechNova.</p>
+          <ul class="auth-perks">
+            <li><span class="icon-box" data-icon="book"></span><span data-ar="تابع تقدمك في الدورات والورشات">Track your progress in courses and workshops</span></li>
+            <li><span class="icon-box" data-icon="award"></span><span data-ar="احصل على شهاداتك الموثّقة بسهولة">Access your verified certificates anytime</span></li>
+            <li><span class="icon-box" data-icon="rocket"></span><span data-ar="تابع طلبات مشاريعك مع فريقنا">Follow up on your project requests</span></li>
+          </ul>
+        </div>
+
+        <form class="form-card auth-card reveal" data-delay="1" id="loginForm" novalidate>
+          <div class="hp"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <h2 data-ar="تسجيل الدخول">Sign in</h2>
+          <p class="auth-sub" data-ar="أدخل بريدك الإلكتروني وكلمة المرور.">Enter your email and password.</p>
+          <div class="form-grid">
+            <div class="field full"><label for="loginEmail"><span data-ar="البريد الإلكتروني">Email</span> <span class="req">*</span></label><input id="loginEmail" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="your@email.com"></div>
+            <div class="field full">
+              <label for="loginPassword"><span data-ar="كلمة المرور">Password</span> <span class="req">*</span></label>
+              <div class="pw-wrap"><input id="loginPassword" type="password" name="password" required maxlength="128" autocomplete="current-password"><button type="button" class="pw-toggle" aria-label="Show password" data-ar-title="إظهار كلمة المرور"></button></div>
+            </div>
+            <div class="full auth-row">
+              <label class="check"><input type="checkbox" name="remember"> <span data-ar="تذكرني">Remember me</span></label>
+              <a href="contact.html" class="auth-link" data-ar="نسيت كلمة المرور؟">Forgot password?</a>
+            </div>
+            <div class="field full"><button class="btn btn-primary btn-block" type="submit"><span data-ar="تسجيل الدخول">Sign in</span></button></div>
+          </div>
+          <p class="auth-switch"><span data-ar="ليس لديك حساب؟">Don't have an account?</span> <a href="register.html" class="auth-link" data-ar="أنشئ حساباً">Create one</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

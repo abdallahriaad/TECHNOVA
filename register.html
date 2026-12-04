@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — TechNova</title>
+  <meta name="description" content="Create your TechNova account to join courses, receive certificates and follow your projects.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="image/logo-mark.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="register" data-title-ar="إنشاء حساب — TechNova">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="auth">
+      <div class="grid-bg"></div><div class="glow g1"></div>
+      <div class="container auth-wrap">
+        <div class="auth-brand reveal">
+          <img src="image/logo-transparent.png" alt="TechNova" class="auth-logo">
+          <h1 data-ar="انضم إلى <span class='accent'>TechNova</span>">Join <span class="accent">TechNova</span></h1>
+          <p class="lead" data-ar="أنشئ حسابك وابدأ رحلتك: اكتشف التقنية، واصنع المستقبل.">Create your account and start your journey: explore technology, build the future.</p>
+          <ul class="auth-perks">
+            <li><span class="icon-box" data-icon="book"></span><span data-ar="سجّل في الدورات والورشات بخطوة واحدة">Register for courses and workshops in one step</span></li>
+            <li><span class="icon-box" data-icon="award"></span><span data-ar="شهادات موثّقة يمكن التحقق منها">Verifiable certificates in one place</span></li>
+            <li><span class="icon-box" data-icon="users"></span><span data-ar="كن جزءاً من مجتمع TechNova التقني">Be part of the TechNova tech community</span></li>
+          </ul>
+        </div>
+
+        <form class="form-card auth-card reveal" data-delay="1" id="registerForm" novalidate>
+          <div class="hp"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+          <h2 data-ar="إنشاء حساب">Create account</h2>
+          <p class="auth-sub" data-ar="املأ البيانات التالية لإنشاء حسابك.">Fill in the details below to create your account.</p>
+          <div class="form-grid">
+            <div class="field full"><label for="regName"><span data-ar="الاسم الكامل">Full name</span> <span class="req">*</span></label><input id="regName" name="name" required minlength="3" maxlength="80" autocomplete="name"></div>
+            <div class="field"><label for="regEmail"><span data-ar="البريد الإلكتروني">Email</span> <span class="req">*</span></label><input id="regEmail" type="email" name="email" required maxlength="120" autocomplete="email" placeholder="your@email.com"></div>
+            <div class="field"><label for="regPhone" data-ar="رقم الهاتف">Phone</label><input id="regPhone" type="tel" name="phone" maxlength="20" autocomplete="tel"></div>
+            <div class="field full">
+              <label for="regPassword"><span data-ar="كلمة المرور">Password</span> <span class="req">*</span></label>
+              <div class="pw-wrap"><input id="regPassword" type="password" name="password" required minlength="8" maxlength="128" autocomplete="new-password" data-pw><button type="button" class="pw-toggle" aria-label="Show password" data-ar-title="إظهار كلمة المرور"></button></div>
+              <div class="pw-meter" id="pwMeter" data-level="0"><i></i><i></i><i></i><i></i></div>
+              <small class="pw-hint" data-ar="8 أحرف على الأقل، ويفضّل مزج الأحرف الكبيرة والأرقام والرموز.">At least 8 characters. Mix upper case, numbers and symbols for a stronger password.</small>
+            </div>
+            <div class="field full">
+              <label for="regConfirm"><span data-ar="تأكيد كلمة المرور">Confirm password</span> <span class="req">*</span></label>
+              <div class="pw-wrap"><input id="regConfirm" type="password" name="confirm" required maxlength="128" autocomplete="new-password" data-match="regPassword"><button type="button" class="pw-toggle" aria-label="Show password" data-ar-title="إظهار كلمة المرور"></button></div>
+            </div>
+            <div class="field full"><label class="check"><input type="checkbox" name="terms" required> <span data-ar="أوافق على شروط الاستخدام وسياسة الخصوصية">I agree to the terms of use and privacy policy</span></label></div>
+            <div class="field full"><button class="btn btn-primary btn-block" type="submit"><span data-ar="إنشاء الحساب">Create account</span></button></div>
+          </div>
+          <p class="auth-switch"><span data-ar="لديك حساب بالفعل؟">Already have an account?</span> <a href="login.html" class="auth-link" data-ar="سجّل الدخول">Sign in</a></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

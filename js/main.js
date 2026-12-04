@@ -84,6 +84,7 @@
           </nav>
           <div class="nav-actions">
             <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">عربي</button>
+            <a href="login.html" class="lang-btn nav-login${page === "login" || page === "register" ? " active" : ""}" aria-label="Sign in" data-ar-title="تسجيل الدخول">${ICONS.user}<span data-ar="دخول">Sign in</span></a>
             <a href="contact.html" class="btn btn-primary btn-sm" data-ar="ابدأ مشروعك">Start a project</a>
             <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
           </div>
@@ -258,16 +259,16 @@
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = "rgba(124,242,156,.8)";
+        ctx.fillStyle = "rgba(57,255,20,.8)";
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
       }
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < maxD) { ctx.strokeStyle = `rgba(124,242,156,${(1 - d / maxD) * .22})`; ctx.lineWidth = devicePixelRatio * .8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          if (d < maxD) { ctx.strokeStyle = `rgba(57,255,20,${(1 - d / maxD) * .22})`; ctx.lineWidth = devicePixelRatio * .8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
         }
         const md = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
-        if (md < maxD * 1.4) { ctx.strokeStyle = `rgba(124,242,156,${(1 - md / (maxD * 1.4)) * .5})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        if (md < maxD * 1.4) { ctx.strokeStyle = `rgba(57,255,20,${(1 - md / (maxD * 1.4)) * .5})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
       }
       requestAnimationFrame(loop);
     })();
@@ -344,7 +345,10 @@
     min: ["Too short.", "النص قصير جداً."],
     fileType: ["Allowed files: PDF, DOC, DOCX.", "الملفات المسموحة: PDF, DOC, DOCX."],
     fileSize: ["Maximum file size is 5 MB.", "الحد الأقصى لحجم الملف 5 ميجابايت."],
-    spam: ["Please wait a moment before submitting.", "يرجى الانتظار قليلاً قبل الإرسال."]
+    spam: ["Please wait a moment before submitting.", "يرجى الانتظار قليلاً قبل الإرسال."],
+    password: ["Password must be at least 8 characters.", "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل."],
+    match: ["Passwords do not match.", "كلمتا المرور غير متطابقتين."],
+    terms: ["You must accept the terms to continue.", "يجب الموافقة على الشروط للمتابعة."]
   };
   const msg = (k) => T(MSG[k][0], MSG[k][1]);
 
@@ -364,7 +368,11 @@
     } else if (f.type === "radio") {
       const group = $$(`input[name="${f.name}"]`, f.form);
       if (f.required && !group.some((r) => r.checked)) err = msg("required");
+    } else if (f.type === "checkbox") {
+      if (f.required && !f.checked) err = msg("terms");
     } else if (f.required && !v) err = msg("required");
+    else if (f.dataset.match && f.value !== ($("#" + f.dataset.match) || {}).value) err = msg("match");
+    else if (v && f.dataset.pw !== undefined && f.value.length < f.minLength) err = msg("password");
     else if (v && f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) err = msg("email");
     else if (v && f.type === "tel" && !/^[+\d][\d\s()-]{6,19}$/.test(v)) err = msg("phone");
     else if (v && f.minLength > 0 && v.length < f.minLength) err = msg("min");
@@ -638,7 +646,7 @@
     if (!donut) return;
 
     // Projects by field (donut)
-    const colors = { software: "#C9D2CF", ai: "#7CF29C", data: "#16803F", security: "#07090A" };
+    const colors = { software: "#C9D2CF", ai: "#39FF14", data: "#1A9C0D", security: "#111111" };
     const counts = {};
     PROJECTS.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
     const cats = Object.keys(colors).filter((k) => counts[k]);
@@ -793,6 +801,45 @@
   /* =========================================================
      INIT
      ========================================================= */
+  /* ---------------- Sign in / Create account ---------------- */
+  // NOTE: front-end only. Connect both forms to your auth API (never store passwords in the browser).
+  function initAuth() {
+    $$(".auth [data-icon]").forEach((el) => { el.innerHTML = ICONS[el.dataset.icon] || ""; });
+
+    $$(".pw-toggle").forEach((btn) => {
+      const input = btn.previousElementSibling;
+      btn.innerHTML = ICONS.eye;
+      btn.addEventListener("click", () => {
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.innerHTML = show ? ICONS.eyeOff : ICONS.eye;
+        btn.setAttribute("aria-pressed", String(show));
+      });
+    });
+
+    const pw = $("#regPassword"), meter = $("#pwMeter"), confirm = $("#regConfirm");
+    pw && pw.addEventListener("input", () => {
+      const v = pw.value;
+      const score = !v ? 0 : [v.length >= 8, /[a-z]/.test(v) && /[A-Z]/.test(v), /\d/.test(v), /[^A-Za-z0-9]/.test(v)].filter(Boolean).length;
+      meter && (meter.dataset.level = String(v && v.length < 8 ? 1 : score));
+      if (confirm && confirm.value) validateField(confirm);
+    });
+
+    setupForm($("#loginForm"), (f) => {
+      showSuccess(f, "Signed in successfully. Redirecting…", "تم تسجيل الدخول بنجاح. جارٍ التحويل…");
+      setTimeout(() => { location.href = "index.html"; }, 1400);
+    });
+    setupForm($("#registerForm"), (f) => {
+      meter && (meter.dataset.level = "0");
+      showSuccess(f, "Your account has been created! Redirecting to sign in…", "تم إنشاء حسابك بنجاح! جارٍ تحويلك لتسجيل الدخول…");
+      setTimeout(() => { location.href = "login.html?registered=1"; }, 1600);
+    });
+
+    if (page === "login" && new URLSearchParams(location.search).get("registered")) {
+      setTimeout(() => toast(T("Account created — you can sign in now.", "تم إنشاء الحساب — يمكنك تسجيل الدخول الآن.")), 400);
+    }
+  }
+
   function init() {
     buildHeader();
     buildFooter();
@@ -839,6 +886,7 @@
     setupFileDrop();
     setupForm($("#contactForm"), (f) => { showSuccess(f, "Message sent! We'll get back to you within 24 hours.", "تم إرسال رسالتك! سنرد عليك خلال 24 ساعة."); fillServiceSelect(); });
     setupForm($("#careerForm"), (f) => showSuccess(f, "Application submitted! Our HR team will review it soon.", "تم إرسال طلبك! سيقوم فريق الموارد البشرية بمراجعته قريباً."));
+    initAuth();
 
     initCounters();
     initParticles();

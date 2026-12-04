@@ -22,6 +22,8 @@ TECHNOVA/
 ├── careers.html      Job application form (CV upload, department selection)
 ├── blog.html         Blog & news (categories, search, article popup)
 ├── contact.html      Contact form + official contact info + social links
+├── login.html        Sign in (email + password, show/hide password, remember me)
+├── register.html     Create account (name, email, phone, password strength, confirm, terms)
 ├── dashboard.html    Public dashboard for visitors (key numbers, projects + charts, upcoming programs, news, quick verify)
 ├── admin.html        Admin panel (overview, certificates, academy, projects, blog, team, messages) — not linked publicly
 ├── css/style.css     All site styles (including the public dashboard)
@@ -46,3 +48,4 @@ TECHNOVA/
 - `dashboard.html` (public) builds all its numbers and charts from `js/data.js`, so it updates automatically when content changes. It shows no personal data (no trainee names, no messages).
 - `admin.html` is a front-end-only admin panel: it is not linked from the public site and has no login. Before going live it needs a backend for authentication, real messages/registrations, and editing content. Until then, `MESSAGES` and `REG_DEMO` in `js/admin.js` are sample data.
 - User roles and the database are back-end features and are not part of this front-end.
+- `login.html` / `register.html` are front-end only: any valid input "succeeds" and redirects. Connect `#loginForm` and `#registerForm` (see `initAuth()` in `js/main.js`) to a real auth API before going live, and never store passwords in the browser.
