@@ -214,3 +214,9 @@
 @media (max-width: 480px) {
   .kpis { grid-template-columns: 1fr; }
 }
+
+/* Font Awesome icons */
+.ico .tn-ico { font-size: 17px; }
+.kpi .k-ico .tn-ico { font-size: 20px; }
+.dtable .cell-title .ico-sm .tn-ico { font-size: 15px; }
+.icon-btn .tn-ico { font-size: 14px; }

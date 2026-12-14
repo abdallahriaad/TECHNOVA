@@ -6,51 +6,55 @@
    ========================================================= */
 
 const ICONS = {
-  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
-  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>',
-  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14 4-4 16"/></svg>',
-  ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>',
-  radar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M11 8v3l2 2"/></svg>',
-  consult: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>',
-  tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',
-  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-  news: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/></svg>',
-  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
-  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
-  users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-  arrow: '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
-  github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>',
-  external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>',
-  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>',
-  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
-  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
-  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg>',
-  facebook: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>',
-  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>',
-  upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
-  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>',
-  xcircle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
-  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
-  award: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg>',
-  rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
-  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>',
-  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
-  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
-  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>',
-  layout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
-  eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/></svg>',
-  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+  shield: '<i class="tn-ico fa-solid fa-shield-halved" aria-hidden="true"></i>',
+  lock: '<i class="tn-ico fa-solid fa-lock" aria-hidden="true"></i>',
+  code: '<i class="tn-ico fa-solid fa-code" aria-hidden="true"></i>',
+  ai: '<i class="tn-ico fa-solid fa-brain" aria-hidden="true"></i>',
+  radar: '<i class="tn-ico fa-solid fa-satellite-dish" aria-hidden="true"></i>',
+  consult: '<i class="tn-ico fa-solid fa-comments" aria-hidden="true"></i>',
+  tools: '<i class="tn-ico fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>',
+  cloud: '<i class="tn-ico fa-solid fa-cloud" aria-hidden="true"></i>',
+  globe: '<i class="tn-ico fa-solid fa-globe" aria-hidden="true"></i>',
+  news: '<i class="tn-ico fa-regular fa-newspaper" aria-hidden="true"></i>',
+  calendar: '<i class="tn-ico fa-regular fa-calendar" aria-hidden="true"></i>',
+  clock: '<i class="tn-ico fa-regular fa-clock" aria-hidden="true"></i>',
+  users: '<i class="tn-ico fa-solid fa-users" aria-hidden="true"></i>',
+  arrow: '<i class="tn-ico fa-solid fa-arrow-right arrow" aria-hidden="true"></i>',
+  github: '<i class="tn-ico fa-brands fa-github" aria-hidden="true"></i>',
+  external: '<i class="tn-ico fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>',
+  mail: '<i class="tn-ico fa-regular fa-envelope" aria-hidden="true"></i>',
+  phone: '<i class="tn-ico fa-solid fa-phone" aria-hidden="true"></i>',
+  pin: '<i class="tn-ico fa-solid fa-location-dot" aria-hidden="true"></i>',
+  linkedin: '<i class="tn-ico fa-brands fa-linkedin-in" aria-hidden="true"></i>',
+  x: '<i class="tn-ico fa-brands fa-x-twitter" aria-hidden="true"></i>',
+  facebook: '<i class="tn-ico fa-brands fa-facebook-f" aria-hidden="true"></i>',
+  instagram: '<i class="tn-ico fa-brands fa-instagram" aria-hidden="true"></i>',
+  whatsapp: '<i class="tn-ico fa-brands fa-whatsapp" aria-hidden="true"></i>',
+  community: '<i class="tn-ico fa-solid fa-people-group" aria-hidden="true"></i>',
+  upload: '<i class="tn-ico fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>',
+  check: '<i class="tn-ico fa-solid fa-circle-check" aria-hidden="true"></i>',
+  xcircle: '<i class="tn-ico fa-solid fa-circle-xmark" aria-hidden="true"></i>',
+  up: '<i class="tn-ico fa-solid fa-arrow-up" aria-hidden="true"></i>',
+  award: '<i class="tn-ico fa-solid fa-award" aria-hidden="true"></i>',
+  rocket: '<i class="tn-ico fa-solid fa-rocket" aria-hidden="true"></i>',
+  heart: '<i class="tn-ico fa-regular fa-heart" aria-hidden="true"></i>',
+  book: '<i class="tn-ico fa-solid fa-book-open" aria-hidden="true"></i>',
+  target: '<i class="tn-ico fa-solid fa-bullseye" aria-hidden="true"></i>',
+  eye: '<i class="tn-ico fa-regular fa-eye" aria-hidden="true"></i>',
+  chart: '<i class="tn-ico fa-solid fa-chart-column" aria-hidden="true"></i>',
+  layout: '<i class="tn-ico fa-solid fa-pen-ruler" aria-hidden="true"></i>',
+  eyeOff: '<i class="tn-ico fa-regular fa-eye-slash" aria-hidden="true"></i>',
+  user: '<i class="tn-ico fa-regular fa-user" aria-hidden="true"></i>',
 };
 
 /* ---------- Contact info (edit here) ---------- */
 const CONTACT = {
-  email: "info@technova.com",
-  phone: "+970 000 000 000",
+  email: "technovao536@gmail.com",
+  phone: "+972 51-248-5024",
+  whatsapp: "+972 51-248-5024",
+  whatsappCommunity: "https://chat.whatsapp.com/FO4bJfi597IIqFCHuMgUyw",
   address: { en: "Palestine", ar: "فلسطين" },
-  socials: { linkedin: "#", x: "#", facebook: "#", instagram: "#", github: "#" }
+  socials: { linkedin: "https://www.linkedin.com/in/tech-nova-822220454/", instagram: "https://www.instagram.com/technova.community/", github: "#" }
 };
 
 /* ---------- Services ---------- */
@@ -273,9 +277,8 @@ const FOUNDER = {
   photo: "image/team/malek-alastal.jpg"
 };
 const MANAGEMENT = [
-  { name: { en: "Member Name", ar: "اسم العضو" }, role: { en: "Chief Technology Officer", ar: "المدير التقني" }, bio: { en: "Leads engineering and product strategy.", ar: "يقود الهندسة واستراتيجية المنتجات." } },
-  { name: { en: "Member Name", ar: "اسم العضو" }, role: { en: "Head of AI & Data", ar: "رئيس قسم الذكاء الاصطناعي والبيانات" }, bio: { en: "Oversees AI, data and analytics projects.", ar: "يشرف على مشاريع الذكاء الاصطناعي والبيانات والتحليلات." } },
-  { name: { en: "Member Name", ar: "اسم العضو" }, role: { en: "Academy Director", ar: "مدير الأكاديمية" }, bio: { en: "Runs training programs and certifications.", ar: "يدير البرامج التدريبية والشهادات." } }
+  { name: { en: "Eng. Hamed Al-Aqqad", ar: "م. حامد العقاد" }, role: { en: "Operations Manager", ar: "مدير العمليات" }, bio: { en: "Manages day-to-day operations and project delivery.", ar: "يدير العمليات اليومية ومتابعة تنفيذ المشاريع." }, photo: "image/team/hamed-alaqqad.jpg", focus: "62% 39%", zoom: 1.2 },
+  { name: { en: "Eng. Louay Nawajha", ar: "م. لؤي نواجحة" }, role: { en: "Secretary-General of the Board", ar: "الأمين العام لمجلس الإدارة" }, bio: { en: "Coordinates the board's work, meetings and decisions.", ar: "ينسّق أعمال مجلس الإدارة واجتماعاته وقراراته." }, photo: "image/team/louay-nawajha.jpg", focus: "50% 37%", zoom: 1 },
 ];
 const TEAM = [
   { name: { en: "Abdallah Riad AbuGhorab", ar: "عبدالله رياض أبو غراب" }, role: { en: "Full-Stack Developer", ar: "مطور ويب متكامل" }, photo: "image/team/abdallah-abughorab.jpg" },
@@ -290,3 +293,25 @@ const TEAM = [
 
 /* ---------- Partners (replace with logo images if available) ---------- */
 const PARTNERS = ["PARTNER 01", "PARTNER 02", "PARTNER 03", "PARTNER 04", "PARTNER 05", "PARTNER 06"];
+
+/* ---------- Past workshops: "Workshops we've delivered" (academy.html) ----------
+   To add a workshop, copy the template below into the list, remove the // and fill it in.
+   - date:      "YYYY-MM-DD"
+   - cover:     main photo (put photos in image/workshops/). Leave "" to show an icon instead.
+   - gallery:   more photos shown when the card is opened. Leave [] if none.
+   - attendees: number of participants (or 0 to hide it).
+
+  {
+    id: "pw1",
+    title: { en: "Workshop title", ar: "عنوان الورشة" },
+    desc: { en: "What the workshop covered.", ar: "وصف قصير لما تم تقديمه في الورشة." },
+    date: "2026-11-15",
+    location: { en: "Gaza", ar: "غزة" },
+    trainer: { en: "Trainer name", ar: "اسم المدرب" },
+    attendees: 30,
+    cover: "image/workshops/pw1-cover.jpg",
+    gallery: ["image/workshops/pw1-1.jpg", "image/workshops/pw1-2.jpg"]
+  },
+*/
+const PAST_WORKSHOPS = [
+];

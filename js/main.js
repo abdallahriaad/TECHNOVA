@@ -20,6 +20,7 @@
   const L = (obj) => (obj && typeof obj === "object" ? (obj[lang] ?? obj.en) : obj);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const T = (en, ar) => (lang === "ar" ? ar : en);
+  const waLink = () => "https://wa.me/" + String(CONTACT.whatsapp || "").replace(/\D/g, "");
   const renderers = [];
   const onRender = (fn) => { renderers.push(fn); };
 
@@ -77,12 +78,13 @@
         <div class="container nav">
           <a href="index.html" class="logo" aria-label="TechNova">
             <img src="image/logo-mark.png" alt="">
-            <span class="logo-copy"><strong>TECHNOVA</strong><span>EXPLORE · BUILD · INNOVATE</span></span>
+            <span class="logo-copy"><strong class="wordmark">Tech<b>Nova</b></strong><span data-ar="اكتشف التقنية، واصنع المستقبل.">Explore Technology. Build the Future.</span></span>
           </a>
           <nav class="nav-links" id="navLinks">
             ${NAV.map(([href, en, ar, key]) => `<a href="${href}" class="${key === page ? "active" : ""}" data-ar="${ar}">${en}</a>`).join("")}
           </nav>
           <div class="nav-actions">
+            <button class="lang-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" data-ar-title="تبديل الوضع الداكن"><i class="tn-ico fa-solid fa-moon i-moon" aria-hidden="true"></i><i class="tn-ico fa-solid fa-sun i-sun" aria-hidden="true"></i></button>
             <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">عربي</button>
             <a href="login.html" class="lang-btn nav-login${page === "login" || page === "register" ? " active" : ""}" aria-label="Sign in" data-ar-title="تسجيل الدخول">${ICONS.user}<span data-ar="دخول">Sign in</span></a>
             <a href="contact.html" class="btn btn-primary btn-sm" data-ar="ابدأ مشروعك">Start a project</a>
@@ -101,14 +103,14 @@
         <div class="container">
           <div class="footer-top">
             <div class="footer-about">
-              <a href="index.html" class="logo"><img src="image/logo-mark.png" alt=""><span class="logo-copy"><strong>TECHNOVA</strong><span>EXPLORE · BUILD · INNOVATE</span></span></a>
+              <a href="index.html" class="logo"><img src="image/logo-mark.png" alt=""><span class="logo-copy"><strong class="wordmark">Tech<b>Nova</b></strong><span data-ar="اكتشف التقنية، واصنع المستقبل.">Explore Technology. Build the Future.</span></span></a>
               <p class="footer-slogan" data-ar="نبتكر المعرفة، ونصنع المستقبل.">We innovate knowledge and build the future.</p>
               <p data-ar="شركة تقنية متخصصة في تطوير البرمجيات والذكاء الاصطناعي والحلول السحابية والتدريب التقني.">A technology company specialized in software development, artificial intelligence, cloud solutions and technical training.</p>
               <div class="socials">
-                <a href="${s.linkedin}" aria-label="LinkedIn">${ICONS.linkedin}</a>
-                <a href="${s.x}" aria-label="X">${ICONS.x}</a>
-                <a href="${s.facebook}" aria-label="Facebook">${ICONS.facebook}</a>
-                <a href="${s.instagram}" aria-label="Instagram">${ICONS.instagram}</a>
+                <a href="${s.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${ICONS.linkedin}</a>
+                <a href="${s.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${ICONS.instagram}</a>
+                <a href="${waLink()}" target="_blank" rel="noopener" aria-label="WhatsApp chat" title="${T("Chat with us on WhatsApp", "راسلنا على واتساب")}">${ICONS.whatsapp}</a>
+                <a href="${CONTACT.whatsappCommunity}" target="_blank" rel="noopener" aria-label="WhatsApp community" title="${T("Join our WhatsApp community", "انضم لمجتمعنا على واتساب")}">${ICONS.community}</a>
                 <a href="${s.github}" aria-label="GitHub">${ICONS.github}</a>
               </div>
             </div>
@@ -196,6 +198,29 @@
       if (innerWidth > 1024 && document.body.classList.contains("menu-open")) closeMenu();
     });
 
+    const themeBtn = $("#themeBtn");
+    // Content sections built dark (.dark / .dark-2) turn light in light mode
+    const toneSections = $$("main section.dark, main section.dark-2");
+    toneSections.forEach((s) => { s.dataset.tone = s.classList.contains("dark") ? "dark" : "dark-2"; });
+    const syncThemeBtn = () => {
+      const dark = document.documentElement.dataset.theme === "dark";
+      toneSections.forEach((s) => {
+        s.classList.toggle(s.dataset.tone, dark);
+        s.classList.toggle("tone-light", !dark);
+        s.classList.toggle("tone-mint", !dark && s.dataset.tone === "dark-2");
+      });
+      themeBtn && themeBtn.setAttribute("aria-pressed", String(dark));
+      const meta = document.querySelector('meta[name="theme-color"]');
+      meta && meta.setAttribute("content", dark ? "#1C2120" : "#EEF8EC");
+    };
+    syncThemeBtn();
+    themeBtn && themeBtn.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("tn-theme", next);
+      syncThemeBtn();
+    });
+
     $("#langBtn") && $("#langBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";
       localStorage.setItem("tn-lang", lang);
@@ -259,7 +284,7 @@
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = "rgba(57,255,20,.8)";
+        ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "rgba(57,255,20,.8)" : "rgba(20,138,10,.55)";
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
       }
       for (let i = 0; i < pts.length; i++) {
@@ -623,6 +648,50 @@
         ${L(p.body).map((para) => `<p>${esc(para)}</p>`).join("")}
       </div>`, true);
   }
+  /* ---- Past workshops (academy.html #pastWorkshops) ---- */
+  function renderPastWorkshops() {
+    const el = $("#pastWorkshops");
+    if (!el || typeof PAST_WORKSHOPS === "undefined") return;
+    const list = [...PAST_WORKSHOPS].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    const count = $("#pastWorkshopsCount");
+    if (count) count.textContent = list.length ? T(`${list.length} workshops delivered`, `${list.length} ورشة منفّذة`) : "";
+    if (!list.length) {
+      el.innerHTML = `<div class="card pw-empty reveal">${ICONS.calendar}<p>${T("Our delivered workshops will be published here soon.", "سيتم نشر الورشات التي قدّمناها هنا قريباً.")}</p></div>`;
+      return;
+    }
+    el.innerHTML = list.map((w, i) => `
+      <article class="card post-card pw-card reveal" data-delay="${(i % 3) + 1}" data-pw="${esc(w.id)}" tabindex="0">
+        <div class="post-thumb">
+          ${w.cover ? `<img src="${esc(w.cover)}" alt="${esc(L(w.title))}" loading="lazy">` : `<div class="grid-bg"></div><div class="thumb-icon">${ICONS.users}</div>`}
+          <span class="cat">${T("Delivered", "تم تنفيذها")}</span>
+          ${w.gallery && w.gallery.length ? `<span class="pw-photos">${ICONS.eye} ${w.gallery.length + (w.cover ? 1 : 0)}</span>` : ""}
+        </div>
+        <div class="post-body">
+          <div class="post-meta"><span>${ICONS.calendar} ${fmtDate(w.date)}</span>${w.location ? `<span>${ICONS.pin} ${esc(L(w.location))}</span>` : ""}</div>
+          <h3>${esc(L(w.title))}</h3>
+          <p>${esc(L(w.desc))}</p>
+          <div class="pw-foot">
+            ${w.trainer ? `<span>${ICONS.user} ${esc(L(w.trainer))}</span>` : "<span></span>"}
+            ${w.attendees ? `<span class="pw-att">${ICONS.users} ${w.attendees} ${T("attendees", "مشارك")}</span>` : ""}
+          </div>
+        </div>
+      </article>`).join("");
+  }
+  function pastWorkshopModal(id) {
+    const w = (typeof PAST_WORKSHOPS !== "undefined" ? PAST_WORKSHOPS : []).find((x) => x.id === id);
+    if (!w) return;
+    const photos = [w.cover, ...(w.gallery || [])].filter(Boolean);
+    openModal(`
+      ${w.cover ? `<div class="post-thumb" style="aspect-ratio:21/9"><img src="${esc(w.cover)}" alt="${esc(L(w.title))}"></div>` : ""}
+      <div class="modal-content article">
+        <div class="post-meta"><span>${ICONS.calendar} ${fmtDate(w.date)}</span>${w.location ? `<span>${ICONS.pin} ${esc(L(w.location))}</span>` : ""}${w.attendees ? `<span>${ICONS.users} ${w.attendees} ${T("attendees", "مشارك")}</span>` : ""}</div>
+        <h2 style="font-size:1.8rem">${esc(L(w.title))}</h2>
+        ${w.trainer ? `<p><b>${T("Trainer", "المدرب")}:</b> ${esc(L(w.trainer))}</p>` : ""}
+        <p>${esc(L(w.desc))}</p>
+        ${photos.length > 1 ? `<div class="pw-gallery">${photos.map((src) => `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy"></a>`).join("")}</div>` : ""}
+      </div>`, true);
+  }
+
   function bindPostClicks(container) {
     const el = $(container);
     if (!el) return;
@@ -703,13 +772,13 @@
     const m = $("#management");
     if (m) m.innerHTML = MANAGEMENT.map((p, i) => `
       <article class="card member-card reveal" data-delay="${i + 1}">
-        <div class="avatar">${ICONS.users.replace("<svg", '<svg style="width:34px;height:34px"')}</div>
-        <h3>${esc(L(p.name))}</h3><div class="pos">${esc(L(p.role))}</div><p>${esc(L(p.bio))}</p>
+        <div class="avatar${p.photo ? " has-photo" : ""}">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p.name))}" loading="lazy"${p.zoom ? ` style="transform:scale(${+p.zoom});transform-origin:${esc(p.focus || "50% 35%")}"` : ""}>` : ICONS.users.replace('class="', 'style="font-size:29px" class="')}</div>
+        <h3>${esc(L(p.name))}</h3><div class="pos">${esc(L(p.role))}</div>${p.bio ? `<p>${esc(L(p.bio))}</p>` : ""}
       </article>`).join("");
     const t = $("#team");
     if (t) t.innerHTML = TEAM.map((p, i) => `
       <article class="card member-card reveal" data-delay="${(i % 4) + 1}">
-        <div class="avatar">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p.name))}" loading="lazy">` : ICONS.users.replace("<svg", '<svg style="width:32px;height:32px"')}</div>
+        <div class="avatar">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(L(p.name))}" loading="lazy">` : ICONS.users.replace('class="', 'style="font-size:27px" class="')}</div>
         <h3 style="font-size:1.05rem">${esc(L(p.name))}</h3><div class="pos">${esc(L(p.role))}</div>
       </article>`).join("");
   }
@@ -794,8 +863,12 @@
       const k = el.dataset.contact;
       el.textContent = k === "address" ? L(CONTACT.address) : CONTACT[k];
       const link = el.tagName === "A" ? el : el.closest("a[data-contact-wrap]");
-      if (link) link.href = k === "email" ? "mailto:" + CONTACT.email : k === "phone" ? "tel:" + CONTACT.phone.replace(/\s/g, "") : "#";
+      if (link) link.href = k === "email" ? "mailto:" + CONTACT.email
+        : k === "phone" ? "tel:" + CONTACT.phone.replace(/\s/g, "")
+        : k === "whatsapp" ? waLink() : "#";
     });
+    $$("[data-wa-community]").forEach((a) => { a.href = CONTACT.whatsappCommunity; });
+    $$("[data-wa-chat]").forEach((a) => { a.href = waLink(); });
   }
 
   /* =========================================================
@@ -865,6 +938,7 @@
     });
     onRender(renderLeadership);
     onRender(renderPartners);
+    onRender(renderPastWorkshops);
     onRender(renderHub);
     setHubStats();
     onRender(fillServiceSelect);
@@ -878,6 +952,12 @@
     bindPostClicks("#blogGrid");
     bindPostClicks("#featuredPost");
     bindPostClicks("#latestPosts");
+    const pw = $("#pastWorkshops");
+    if (pw) {
+      const openPw = (e) => { const c = e.target.closest("[data-pw]"); if (c && (e.type === "click" || e.key === "Enter")) pastWorkshopModal(c.dataset.pw); };
+      pw.addEventListener("click", openPw);
+      pw.addEventListener("keydown", openPw);
+    }
     document.addEventListener("click", (e) => { const r = e.target.closest("[data-register]"); if (r) registerModal(r.dataset.register); });
 
     const search = $("#blogSearch");

@@ -1,0 +1,35 @@
+# ---------- Secrets (never commit) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ---------- Private data ----------
+uploads-private/
+backups/
+*.sql
+*.dump
+*.sqlite
+*.db
+
+# ---------- Dependencies / build ----------
+node_modules/
+dist/
+build/
+.cache/
+
+# ---------- Logs ----------
+logs/
+*.log
+npm-debug.log*
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/settings.local.json
