@@ -126,7 +126,7 @@
   }
 
   function renderProjChart() {
-    const colors = { software: "#9AA6A2", ai: "#39FF14", data: "#1A9C0D", security: "#111111" };
+    const colors = { software: "#ADC0D4", ai: "#03CCC2", data: "#0377C4", security: "#031835" };
     const counts = {};
     PROJECTS.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
     const entries = Object.keys(colors).filter((k) => counts[k]).map((k) => [k, counts[k]]);

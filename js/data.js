@@ -227,6 +227,16 @@ const CERTIFICATES = [
 /* ---------- Blog & News ---------- */
 const POSTS = [
   {
+    id: 7, cat: "events", icon: "users", date: "2026-12-18", read: 1,
+    title: { en: "TechNova Ambassadors Initiative", ar: "مبادرة سفراء تيك نوفا" },
+    excerpt: { en: "Bring TechNova workshops and learning opportunities to students at your university.", ar: "كن حلقة وصل بين تيك نوفا وطلاب جامعتك، وعرّف زملاءك بالورش وفرص التعلّم." },
+    body: {
+      en: ["TechNova Ambassadors connects students who are passionate about technology with their campus communities. Ambassadors share upcoming workshops and help classmates find training that matches their interests.", "Want to represent TechNova at your university? Visit the initiative page to get in touch."],
+      ar: ["تجمع مبادرة سفراء تيك نوفا طلابًا شغوفين بالتقنية من مختلف الجامعات. يشارك السفراء مواعيد الورش مع زملائهم ويساعدونهم على اكتشاف البرامج التدريبية التي تناسب اهتماماتهم.", "هل ترغب في تمثيل تيك نوفا في جامعتك؟ تواصل معنا عبر صفحة المبادرة للاستفسار عن المشاركة."]
+    },
+    initiative: "ambassadors"
+  },
+  {
     id: 1, cat: "tech", icon: "rocket", date: "2026-11-10", read: 6, featured: true,
     title: { en: "Digital Transformation: Where Should a Small Business Start?", ar: "التحول الرقمي: من أين تبدأ الشركات الصغيرة؟" },
     excerpt: { en: "You don't need a huge budget to go digital. Start with the processes that cost you the most time.", ar: "لا تحتاج ميزانية ضخمة لتتحول رقمياً. ابدأ بالإجراءات التي تستهلك أكثر وقتك." },
@@ -279,9 +289,12 @@ const FOUNDER = {
 const MANAGEMENT = [
   { name: { en: "Eng. Hamed Al-Aqqad", ar: "م. حامد العقاد" }, role: { en: "Operations Manager", ar: "مدير العمليات" }, bio: { en: "Manages day-to-day operations and project delivery.", ar: "يدير العمليات اليومية ومتابعة تنفيذ المشاريع." }, photo: "image/team/hamed-alaqqad.jpg", focus: "62% 39%", zoom: 1.2 },
   { name: { en: "Eng. Louay Nawajha", ar: "م. لؤي نواجحة" }, role: { en: "Secretary-General of the Board", ar: "الأمين العام لمجلس الإدارة" }, bio: { en: "Coordinates the board's work, meetings and decisions.", ar: "ينسّق أعمال مجلس الإدارة واجتماعاته وقراراته." }, photo: "image/team/louay-nawajha.jpg", focus: "50% 37%", zoom: 1 },
+  { name: { en: "Abdallah Riad AbuGhorab", ar: "م. عبدالله أبوغراب" }, role: { en: "Director of Programming and Technology", ar: "مدير البرمجة والتكنولوجيا" }, bio: { en: "Leads software development and oversees the company's technology.", ar: "يقود تطوير البرمجيات ويشرف على تقنيات الشركة." }, photo: "image/team/abdallah-abughorab.jpg" },
+  { name: { en: "Eng. Esraa Khalifa", ar: "م. إسراء خليفة" }, role: { en: "Executive Director", ar: "المديرة التنفيذية" }, photo: "image/team/avatar-female.svg" },
+  { name: { en: "Eng. Saja Shahwan", ar: "م. سجى شهوان" }, role: { en: "Training Manager", ar: "مديرة التدريب" }, photo: "image/team/avatar-female.svg" },
+  { name: { en: "Eng. Alaa Abu Shab", ar: "م. آلاء أبو شاب" }, role: { en: "Board Manager", ar: "مديرة المجلس" }, photo: "image/team/avatar-female.svg" },
 ];
 const TEAM = [
-  { name: { en: "Abdallah Riad AbuGhorab", ar: "عبدالله رياض أبو غراب" }, role: { en: "Full-Stack Developer", ar: "مطور ويب متكامل" }, photo: "image/team/abdallah-abughorab.jpg" },
   { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Mobile Developer", ar: "مطور تطبيقات جوال" } },
   { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "AI Engineer", ar: "مهندس ذكاء اصطناعي" } },
   { name: { en: "Team Member", ar: "عضو الفريق" }, role: { en: "Data Analyst", ar: "محلل بيانات" } },

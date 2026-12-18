@@ -2,10 +2,12 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-nP6Tq/j1GYF2jrPQaSm9o7/bEHk/dPu1QbzdJ4dsw9U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Account — TechNova</title>
   <meta name="description" content="Create your TechNova account to join courses, receive certificates and follow your projects.">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#031835">
   <link rel="icon" href="image/logo-mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +34,7 @@
           </ul>
         </div>
 
-        <form class="form-card auth-card reveal" data-delay="1" id="registerForm" novalidate>
+        <form method="post" class="form-card auth-card reveal" data-delay="1" id="registerForm" novalidate>
           <div class="hp"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <h2 data-ar="إنشاء حساب">Create account</h2>
           <p class="auth-sub" data-ar="املأ البيانات التالية لإنشاء حسابك.">Fill in the details below to create your account.</p>

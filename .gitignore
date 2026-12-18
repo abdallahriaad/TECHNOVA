@@ -6,6 +6,20 @@
 *.key
 *.p12
 *.pfx
+*.jks
+*.keystore
+*.ppk
+*.kdbx
+*.env
+.npmrc
+.netrc
+.aws/
+.ssh/
+id_rsa
+id_ed25519
+*credentials*.json
+*service-account*.json
+*serviceAccount*.json
 
 # ---------- Private data ----------
 uploads-private/
@@ -14,6 +28,15 @@ backups/
 *.dump
 *.sqlite
 *.db
+*.sqlite3
+*.sql.gz
+*.bak
+*.har
+*.log.*
+*.zip
+*.7z
+*.rar
+*.tar.gz
 
 # ---------- Dependencies / build ----------
 node_modules/

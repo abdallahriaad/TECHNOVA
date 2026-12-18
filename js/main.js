@@ -63,11 +63,28 @@
     ["projects.html", "Projects", "مشاريعنا", "projects"],
     ["academy.html", "Academy", "الأكاديمية", "academy"],
     ["verify.html", "Verify", "التحقق", "verify"],
-    ["leadership.html", "Our Team", "فريقنا", "leadership"],
-    ["careers.html", "Careers", "الوظائف", "careers"],
+    [null, "Community", "مجتمعنا", "community"],
     ["blog.html", "Blog", "المدونة", "blog"],
     ["contact.html", "Contact", "تواصل", "contact"]
   ];
+
+  const COMMUNITY = [
+    ["leadership.html", "Our Team", "فريقنا", "leadership", "users"],
+    ["ambassadors.html", "TechNova Ambassadors", "سفراء تيك نوفا", "ambassadors", "graduation-cap"],
+    ["careers.html", "Careers", "الوظائف", "careers", "briefcase"]
+  ];
+
+  function navItem([href, en, ar, key, icon]) {
+    if (key === "community") {
+      const active = COMMUNITY.some((item) => item[3] === page);
+      return `<details class="community">
+        <summary class="${active ? "active" : ""}"><span data-ar="${ar}">${en}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+        <div class="community-links">${COMMUNITY.map(navItem).join("")}</div>
+      </details>`;
+    }
+    return `<a href="${href}" ${key === page ? 'class="active" aria-current="page"' : ""}>
+      ${icon ? `<i class="fa-solid fa-${icon}" aria-hidden="true"></i>` : ""}<span data-ar="${ar}">${en}</span></a>`;
+  }
 
   function buildHeader() {
     const slot = $("#site-header");
@@ -81,7 +98,7 @@
             <span class="logo-copy"><strong class="wordmark">Tech<b>Nova</b></strong><span data-ar="اكتشف التقنية، واصنع المستقبل.">Explore Technology. Build the Future.</span></span>
           </a>
           <nav class="nav-links" id="navLinks">
-            ${NAV.map(([href, en, ar, key]) => `<a href="${href}" class="${key === page ? "active" : ""}" data-ar="${ar}">${en}</a>`).join("")}
+            ${NAV.map(navItem).join("")}
           </nav>
           <div class="nav-actions">
             <button class="lang-btn theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" data-ar-title="تبديل الوضع الداكن"><i class="tn-ico fa-solid fa-moon i-moon" aria-hidden="true"></i><i class="tn-ico fa-solid fa-sun i-sun" aria-hidden="true"></i></button>
@@ -180,22 +197,36 @@
     toTop && toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 
     const menuBtn = $("#menuBtn");
+    const community = $("#navLinks .community");
+    const dismissCommunity = (event) => {
+      if (community?.open && !community.contains(event.target)) community.open = false;
+    };
+    document.addEventListener("click", dismissCommunity);
+    document.addEventListener("focusin", dismissCommunity);
     menuBtn && menuBtn.addEventListener("click", () => {
       const isOpen = document.body.classList.toggle("menu-open");
       document.body.style.overflow = isOpen ? "hidden" : "";
       menuBtn.setAttribute("aria-expanded", String(isOpen));
     });
     const closeMenu = () => {
+      if (community) community.open = false;
       document.body.classList.remove("menu-open");
       document.body.style.overflow = "";
       menuBtn && menuBtn.setAttribute("aria-expanded", "false");
     };
     $$("#navLinks a").forEach((a) => a.addEventListener("click", closeMenu));
     addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && document.body.classList.contains("menu-open")) closeMenu();
+      if (event.key !== "Escape") return;
+      if (community?.open) {
+        community.open = false;
+        community.querySelector("summary").focus();
+      } else if (document.body.classList.contains("menu-open")) {
+        closeMenu();
+        menuBtn.focus();
+      }
     });
     addEventListener("resize", () => {
-      if (innerWidth > 1024 && document.body.classList.contains("menu-open")) closeMenu();
+      if (innerWidth > 1280 && document.body.classList.contains("menu-open")) closeMenu();
     });
 
     const themeBtn = $("#themeBtn");
@@ -211,7 +242,7 @@
       });
       themeBtn && themeBtn.setAttribute("aria-pressed", String(dark));
       const meta = document.querySelector('meta[name="theme-color"]');
-      meta && meta.setAttribute("content", dark ? "#1C2120" : "#EEF8EC");
+      meta && meta.setAttribute("content", dark ? "#071A2F" : "#F4F8FC");
     };
     syncThemeBtn();
     themeBtn && themeBtn.addEventListener("click", () => {
@@ -284,16 +315,16 @@
         p.x += p.vx; p.y += p.vy;
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
-        ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "rgba(57,255,20,.8)" : "rgba(20,138,10,.55)";
+        ctx.fillStyle = document.documentElement.dataset.theme === "dark" ? "rgba(3,204,194,.8)" : "rgba(3,119,196,.55)";
         ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * devicePixelRatio, 0, Math.PI * 2); ctx.fill();
       }
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const a = pts[i], b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < maxD) { ctx.strokeStyle = `rgba(57,255,20,${(1 - d / maxD) * .22})`; ctx.lineWidth = devicePixelRatio * .8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          if (d < maxD) { ctx.strokeStyle = `rgba(3,204,194,${(1 - d / maxD) * .22})`; ctx.lineWidth = devicePixelRatio * .8; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
         }
         const md = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
-        if (md < maxD * 1.4) { ctx.strokeStyle = `rgba(57,255,20,${(1 - md / (maxD * 1.4)) * .5})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        if (md < maxD * 1.4) { ctx.strokeStyle = `rgba(3,204,194,${(1 - md / (maxD * 1.4)) * .5})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
       }
       requestAnimationFrame(loop);
     })();
@@ -597,12 +628,15 @@
 
   /* ---- Blog ---- */
   let blogFilter = "all", blogQuery = "";
+  function postReadTime(p) {
+    return p.read === 1 ? T("1 min read", "دقيقة قراءة") : `${p.read} ${T("min read", "دقائق قراءة")}`;
+  }
   function postCard(p, i) {
     return `
       <article class="card post-card reveal" data-delay="${(i % 3) + 1}" data-post="${p.id}" tabindex="0" style="cursor:pointer">
         <div class="post-thumb"><div class="grid-bg"></div><span class="cat">${esc(L(POST_CATS[p.cat]))}</span><div class="thumb-icon">${ICONS[p.icon]}</div></div>
         <div class="post-body">
-          <div class="post-meta"><span>${fmtDate(p.date)}</span><span>${p.read} ${T("min read", "دقائق قراءة")}</span></div>
+          <div class="post-meta"><span>${fmtDate(p.date)}</span><span>${postReadTime(p)}</span></div>
           <h3>${esc(L(p.title))}</h3>
           <p>${esc(L(p.excerpt))}</p>
           <span class="link-arrow"><span data-ar="اقرأ المقال">Read article</span> ${ICONS.arrow}</span>
@@ -643,9 +677,10 @@
     openModal(`
       <div class="post-thumb" style="aspect-ratio:21/8"><div class="grid-bg"></div><span class="cat">${esc(L(POST_CATS[p.cat]))}</span><div class="thumb-icon" style="width:70px;height:70px">${ICONS[p.icon]}</div></div>
       <div class="modal-content article">
-        <div class="post-meta"><span>${fmtDate(p.date)}</span><span>${p.read} ${T("min read", "دقائق قراءة")}</span></div>
+        <div class="post-meta"><span>${fmtDate(p.date)}</span><span>${postReadTime(p)}</span></div>
         <h2 style="font-size:1.9rem">${esc(L(p.title))}</h2>
         ${L(p.body).map((para) => `<p>${esc(para)}</p>`).join("")}
+        ${p.initiative === "ambassadors" ? `<a href="ambassadors.html" class="btn btn-primary">${T("Explore the initiative", "اكتشف المبادرة")}</a>` : ""}
       </div>`, true);
   }
   /* ---- Past workshops (academy.html #pastWorkshops) ---- */
@@ -715,7 +750,7 @@
     if (!donut) return;
 
     // Projects by field (donut)
-    const colors = { software: "#C9D2CF", ai: "#39FF14", data: "#1A9C0D", security: "#111111" };
+    const colors = { software: "#AFC2D5", ai: "#03CCC2", data: "#0377C4", security: "#031835" };
     const counts = {};
     PROJECTS.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
     const cats = Object.keys(colors).filter((k) => counts[k]);
@@ -815,7 +850,8 @@
       const c = CERTIFICATES.find((x) => x.id === id);
       result.className = "result show " + (c ? "valid" : "invalid");
       if (c) {
-        const url = location.href.split("?")[0] + "?id=" + encodeURIComponent(c.id);
+        const url = location.origin + location.pathname + "?id=" + encodeURIComponent(c.id);
+        const publicPage = location.protocol === "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
         result.innerHTML = `
           <div class="result-head">${ICONS.check}<span>${T("Valid certificate — issued by TechNova", "شهادة صالحة — صادرة عن TechNova")}</span></div>
           <div class="result-body">
@@ -827,10 +863,10 @@
               <dt>${T("Training hours", "الساعات التدريبية")}</dt><dd>${c.hours}</dd>
               <dt>${T("Status", "الحالة")}</dt><dd><span class="status-pill ok">● ${T("Valid", "صالحة")}</span></dd>
             </dl>
-            <div class="qr">
+            ${publicPage ? `<div class="qr">
               <img src="https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=0&data=${encodeURIComponent(url)}" alt="QR code" loading="lazy">
               <small>${T("Scan to verify", "امسح للتحقق")}</small>
-            </div>
+            </div>` : ""}
           </div>`;
       } else {
         result.innerHTML = `

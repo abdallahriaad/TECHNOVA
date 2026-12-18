@@ -2,10 +2,12 @@
 <html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-nP6Tq/j1GYF2jrPQaSm9o7/bEHk/dPu1QbzdJ4dsw9U='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Careers — Join TechNova</title>
   <meta name="description" content="Join the TechNova team. Apply online for positions in software, AI, data, cloud, design, training and more.">
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#031835">
   <link rel="icon" href="image/logo-mark.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +45,7 @@
           <span class="eyebrow" data-ar="نموذج التقديم">Application form</span>
           <h2 data-ar="قدّم <span class='accent'>طلبك</span>">Submit your <span class="accent">application</span></h2>
         </div>
-        <form class="form-card reveal" id="careerForm" novalidate>
+        <form method="post" class="form-card reveal" id="careerForm" novalidate>
           <div class="hp"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-grid">
             <div class="field"><label><span data-ar="الاسم الكامل">Full name</span> <span class="req">*</span></label><input name="name" required minlength="3" maxlength="80" autocomplete="name"></div>
